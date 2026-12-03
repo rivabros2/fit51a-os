@@ -1,4 +1,4 @@
-const CACHE_NAME = 'estetica-51-v1';
+const CACHE_NAME = 'fit51-os-v2';
 const ASSETS = [
   './',
   './index.html',

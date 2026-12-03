@@ -2,13 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<title>Plan Estética 51 · App</title>
+<title>Fit51 OS · Rutinas & Marcas</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -26,6 +26,18 @@
     --rose: #f43f5e;
   }
 
+  html {
+    font-size: 18px;
+  }
+
+  html.font-lg {
+    font-size: 20px;
+  }
+
+  html.font-xl {
+    font-size: 22px;
+  }
+
   * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
@@ -33,7 +45,7 @@
 
   body {
     margin: 0;
-    padding: 0 0 98px 0;
+    padding: 0 0 110px 0;
     background-color: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -42,7 +54,7 @@
 
   header {
     background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-    padding: 16px 16px 12px 16px;
+    padding: 14px 14px 12px 14px;
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -53,27 +65,46 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 10px;
   }
 
-  h1 {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+  .routine-selector-wrap {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
   }
 
-  .badge-goal {
-    font-size: 0.72rem;
-    background: var(--accent-glow);
-    color: var(--accent);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    padding: 3px 8px;
-    border-radius: 999px;
-    font-weight: 600;
+  .routine-select {
+    background: #0f172a;
+    color: #fff;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    width: 100%;
+    outline: none;
+  }
+
+  .icon-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .icon-btn:active {
+    background: var(--accent);
+    color: #0f172a;
   }
 
   .tabs {
@@ -86,10 +117,10 @@
     background: var(--card);
     border: 1px solid var(--border);
     color: var(--text-muted);
-    padding: 9px 4px;
+    padding: 10px 4px;
     border-radius: 10px;
-    font-size: 0.8rem;
-    font-weight: 600;
+    font-size: 0.85rem;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
     text-align: center;
@@ -104,7 +135,7 @@
 
   .container {
     padding: 14px;
-    max-width: 600px;
+    max-width: 680px;
     margin: 0 auto;
   }
 
@@ -124,21 +155,21 @@
   }
 
   .day-title {
-    font-size: 1.05rem;
-    font-weight: 700;
+    font-size: 1.1rem;
+    font-weight: 800;
     margin: 0 0 4px 0;
     color: #fff;
   }
 
   .day-subtitle {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: var(--text-muted);
     margin: 0;
   }
 
   .tag-type {
-    font-size: 0.7rem;
-    font-weight: 700;
+    font-size: 0.72rem;
+    font-weight: 800;
     text-transform: uppercase;
     padding: 4px 8px;
     border-radius: 6px;
@@ -164,13 +195,13 @@
   .progress-meta {
     display: flex;
     justify-content: space-between;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
     margin-bottom: 5px;
   }
 
   .progress-bar {
-    height: 7px;
+    height: 8px;
     background: #0f172a;
     border-radius: 999px;
     overflow: hidden;
@@ -187,26 +218,21 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     overflow: hidden;
-    transition: border-color 0.2s;
   }
 
   .ex-card.completed {
-    border-color: rgba(16, 185, 129, 0.45);
+    border-color: rgba(16, 185, 129, 0.55);
   }
 
   .ex-header {
-    padding: 14px;
+    padding: 15px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
     user-select: none;
-  }
-
-  .ex-header:active {
-    background: var(--card-hover);
   }
 
   .ex-main-info {
@@ -215,13 +241,18 @@
   }
 
   .ex-num-name {
-    font-size: 0.96rem;
-    font-weight: 700;
+    font-size: 1.02rem;
+    font-weight: 800;
     color: #fff;
     margin: 0 0 6px 0;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  }
+
+  .ex-best-badge {
+    font-size: 0.78rem;
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: block;
   }
 
   .ex-pills {
@@ -231,37 +262,37 @@
   }
 
   .pill {
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     padding: 3px 8px;
     border-radius: 6px;
     background: #0f172a;
     color: var(--text-muted);
-    font-weight: 600;
+    font-weight: 700;
     border: 1px solid var(--border);
   }
 
   .pill-rir {
     color: var(--accent);
-    border-color: rgba(56, 189, 248, 0.25);
-    background: rgba(56, 189, 248, 0.08);
+    border-color: rgba(56, 189, 248, 0.3);
+    background: rgba(56, 189, 248, 0.1);
   }
 
   .pill-rest {
     color: var(--amber);
-    border-color: rgba(245, 158, 11, 0.25);
-    background: rgba(245, 158, 11, 0.08);
+    border-color: rgba(245, 158, 11, 0.3);
+    background: rgba(245, 158, 11, 0.1);
   }
 
   .chevron {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border-radius: 8px;
     background: #0f172a;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     transition: transform 0.25s;
     flex-shrink: 0;
   }
@@ -288,23 +319,22 @@
     background: #0f172a;
     border-left: 3px solid var(--accent);
     border-radius: 0 8px 8px 0;
-    font-size: 0.82rem;
+    font-size: 0.86rem;
     color: #cbd5e1;
   }
 
   .tech-box strong {
     color: #fff;
     display: block;
-    margin-bottom: 3px;
-    font-size: 0.78rem;
+    margin-bottom: 4px;
+    font-size: 0.8rem;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
   }
 
   .tech-cue {
     margin: 6px 0 0 0;
-    padding-left: 16px;
-    font-size: 0.81rem;
+    padding-left: 18px;
+    font-size: 0.85rem;
     color: var(--text-muted);
   }
 
@@ -312,8 +342,20 @@
     margin-bottom: 4px;
   }
 
-  .sets-grid {
+  .format-hint {
     margin-top: 12px;
+    padding: 7px 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .sets-grid {
+    margin-top: 8px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -321,56 +363,81 @@
 
   .set-row {
     display: grid;
-    grid-template-columns: 62px 1fr 44px;
-    gap: 8px;
+    grid-template-columns: 54px 1fr 22px 1fr 44px;
+    gap: 6px;
     align-items: center;
     background: #0f172a;
-    padding: 6px 10px;
+    padding: 7px 8px;
     border-radius: 10px;
     border: 1px solid var(--border);
   }
 
   .set-label {
-    font-size: 0.78rem;
-    font-weight: 700;
+    font-size: 0.8rem;
+    font-weight: 800;
     color: var(--text-muted);
   }
 
-  .set-input {
+  .num-input {
     width: 100%;
     background: #1e293b;
     border: 1px solid var(--border);
     color: #fff;
-    padding: 7px 10px;
-    border-radius: 7px;
-    font-size: 0.85rem;
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
     outline: none;
   }
 
-  .set-input:focus {
+  .num-input:focus {
     border-color: var(--accent);
   }
 
+  .x-sep {
+    text-align: center;
+    font-weight: 800;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
   .set-check {
-    width: 38px;
-    height: 36px;
+    width: 42px;
+    height: 40px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: #1e293b;
     color: transparent;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     font-weight: bold;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.15s;
   }
 
   .set-check.checked {
     background: var(--green);
     border-color: var(--green);
     color: #0f172a;
+  }
+
+  .btn-save-mark {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px;
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-save-mark:active {
+    opacity: 0.85;
   }
 
   .cardio-card {
@@ -389,91 +456,134 @@
   }
 
   .cardio-title {
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-size: 0.98rem;
+    font-weight: 800;
     color: #fff;
     margin: 0 0 4px 0;
   }
 
   .cardio-desc {
-    font-size: 0.8rem;
+    font-size: 0.84rem;
     color: #cbd5e1;
     margin: 0;
   }
 
   .btn-reset {
     width: 100%;
-    margin-top: 16px;
+    margin-top: 14px;
     padding: 12px;
     background: transparent;
     border: 1px dashed var(--border);
     color: var(--text-muted);
     border-radius: 10px;
-    font-size: 0.82rem;
-    font-weight: 600;
+    font-size: 0.84rem;
+    font-weight: 700;
     cursor: pointer;
   }
 
-  .btn-reset:active {
-    background: rgba(244, 63, 94, 0.1);
-    border-color: var(--rose);
-    color: var(--rose);
-  }
-
-  .guide-section {
+  /* Stats & Routine Manager */
+  .section-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 14px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
-  .guide-section h3 {
+  .section-card h3 {
     margin: 0 0 8px 0;
-    font-size: 0.96rem;
+    font-size: 1rem;
     color: var(--accent);
   }
 
-  .guide-section p, .guide-section li {
-    font-size: 0.84rem;
+  .section-card p {
+    font-size: 0.85rem;
     color: #cbd5e1;
-    margin: 0 0 6px 0;
+    margin: 0 0 8px 0;
   }
 
-  .weight-row {
-    display: flex;
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-top: 10px;
+    margin-bottom: 10px;
   }
 
-  .weight-list {
+  .kpi-box {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+
+  .kpi-val {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #fff;
+    display: block;
+  }
+
+  .kpi-lbl {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .hist-list {
     margin-top: 10px;
-    max-height: 160px;
+    max-height: 220px;
     overflow-y: auto;
-    font-size: 0.8rem;
   }
 
-  .weight-item {
+  .hist-item {
     display: flex;
     justify-content: space-between;
-    padding: 6px 8px;
+    align-items: center;
+    padding: 8px 6px;
     border-bottom: 1px solid var(--border);
-    color: var(--text-muted);
+    font-size: 0.84rem;
   }
 
-  .backup-row {
+  .hist-item strong {
+    color: #fff;
+  }
+
+  .del-mini {
+    background: transparent;
+    border: none;
+    color: var(--rose);
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .text-input {
+    width: 100%;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    outline: none;
+  }
+
+  .row-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-top: 10px;
   }
 
+  /* Floating Timer Bar */
   .timer-bar {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(15, 23, 42, 0.96);
+    background: rgba(15, 23, 42, 0.97);
     backdrop-filter: blur(10px);
     border-top: 1px solid var(--border);
     padding: 10px 14px;
@@ -508,9 +618,9 @@
     background: var(--card);
     border: 1px solid var(--border);
     color: #fff;
-    padding: 8px 11px;
+    padding: 9px 11px;
     border-radius: 8px;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
   }
@@ -530,15 +640,18 @@
 
 <header>
   <div class="header-top">
-    <h1>💪 Plan Estética 51</h1>
-    <span class="badge-goal">Meta: -3 kg · Efecto V</span>
+    <div class="routine-selector-wrap">
+      <select id="routine-select" class="routine-select" onchange="selectRoutine(this.value)"></select>
+    </div>
+    <button class="icon-btn" onclick="cycleFontSize()" title="Cambiar tamaño de letra">A+</button>
+    <button class="icon-btn" onclick="switchTab(5)" title="Gestionar rutinas">⚙️</button>
   </div>
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab(0)">Día 1</button>
     <button class="tab-btn" onclick="switchTab(1)">Día 2</button>
     <button class="tab-btn" onclick="switchTab(2)">Día 3</button>
     <button class="tab-btn" onclick="switchTab(3)">Día 4</button>
-    <button class="tab-btn" onclick="switchTab(4)">Guía/Peso</button>
+    <button class="tab-btn" onclick="switchTab(4)">Stats</button>
   </div>
 </header>
 
@@ -546,7 +659,7 @@
 
 <div class="timer-bar">
   <div>
-    <div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Descanso</div>
+    <div style="font-size:0.65rem; color:var(--text-muted); text-transform:uppercase; font-weight:800;">Descanso</div>
     <div class="timer-display" id="timer-display">00:00</div>
   </div>
   <div class="timer-controls">
@@ -558,306 +671,482 @@
 </div>
 
 <script>
-const ROUTINE = [
+const DEFAULT_ROUTINES = [
   {
-    id: "d1",
-    title: "Día 1 · Pecho y Hombros",
-    subtitle: "Fuerza pesada + Amplitud lateral (rotación flexible)",
-    type: "Fuerza",
-    tagClass: "tag-fuerza",
-    cardioTip: "Piernas frescas hoy: ideal para meter 25–30 min de cinta a inclinación 8–10 (~5 km/h) clavado en 115–125 BPM.",
-    exercises: [
+    id: "estetica_v",
+    name: "Plan A · Estética & Efecto V (4d)",
+    days: [
       {
-        name: "1. Press de Banca Plano con Barra",
-        sets: 4,
-        reps: "5–6 reps",
-        rir: "Top Set RIR 1 · Resto RIR 2",
-        rest: "2:00 min",
-        defaultNote: "80 kg x 5",
-        why: "Blindaje neuromuscular: envía la señal mecánica pesada para que el cuerpo no degrade masa muscular durante el déficit.",
-        cues: [
-          "Calentá bien manguito rotador y hacé 2–3 series de aproximación antes de poner los 80 kg.",
-          "1ra serie efectiva a 80 kg frenando 1 rep antes del fallo (RIR 1); bajá 10% el peso en las siguientes si hace falta.",
-          "Exhalá al empujar la barra; no aguantes la respiración para cuidar la presión arterial."
+        id: "d1",
+        title: "Día 1 · Pecho y Hombros",
+        subtitle: "Fuerza pesada + Amplitud lateral",
+        type: "Fuerza",
+        tagClass: "tag-fuerza",
+        cardioTip: "25–30 min de cinta a inclinación 8–10 (~5 km/h) clavado en 115–125 BPM.",
+        exercises: [
+          {
+            id: "press_banca",
+            name: "1. Press de Banca Plano (Barra)",
+            sets: 4,
+            reps: "5–6 reps",
+            rir: "Top RIR 1 · Resto RIR 2",
+            rest: "2:00 min",
+            defaultKg: 80,
+            defaultReps: 5,
+            why: "Señal mecánica pesada para conservar masa muscular durante el déficit.",
+            cues: [
+              "1ra serie efectiva con carga alta frenando 1 rep antes del fallo (RIR 1); bajá 10% en las siguientes si hace falta.",
+              "Exhalá al empujar la barra."
+            ]
+          },
+          {
+            id: "press_inclinado_manc",
+            name: "2. Press Inclinado (Mancuernas 30°)",
+            sets: 3,
+            reps: "8–10 reps",
+            rir: "RIR 2",
+            rest: "90 seg",
+            defaultKg: "",
+            defaultReps: 9,
+            why: "Desarrolla pectoral superior (clavicular).",
+            cues: ["Banco a 30° (no 45°). Controlá la bajada en 2 segundos."]
+          },
+          {
+            id: "press_militar",
+            name: "3. Press Militar (Barra/Mancuernas)",
+            sets: 3,
+            reps: "6–8 reps",
+            rir: "RIR 1–2",
+            rest: "2:00 min",
+            defaultKg: 50,
+            defaultReps: 8,
+            why: "Fuerza estructural en hombros.",
+            cues: ["Apretá glúteos y abdomen para no arquear la cintura."]
+          },
+          {
+            id: "vuelos_laterales",
+            name: "4. Vuelos Laterales (Mancuernas)",
+            sets: 4,
+            reps: "12–15 reps",
+            rir: "RIR 1–2",
+            rest: "60–75 seg",
+            defaultKg: "",
+            defaultReps: 14,
+            why: "Ensancha hombro lateral para crear el efecto V frente a la cintura.",
+            cues: ["Subí codos hacia los costados sin envión. Sin vuelos frontales."]
+          },
+          {
+            id: "triceps_polea",
+            name: "5. Extensión de Tríceps en Polea",
+            sets: 3,
+            reps: "10–12 reps",
+            rir: "RIR 2",
+            rest: "60 seg",
+            defaultKg: "",
+            defaultReps: 12,
+            why: "Tono y volumen posterior del brazo.",
+            cues: ["Codos pegados al torso, extensión completa abajo."]
+          }
         ]
       },
       {
-        name: "2. Press Inclinado con Mancuernas (30°)",
-        sets: 3,
-        reps: "8–10 reps",
-        rir: "RIR 2",
-        rest: "90 seg",
-        defaultNote: "",
-        why: "Desarrolla el haz clavicular (pecho alto), mejorando el marco visual del torso.",
-        cues: [
-          "Banco a 30 grados (no 45°, para que no se lo robe el hombro delantero).",
-          "Bajá controlando en 2 segundos hasta estirar bien el pectoral y subí sin chocar las mancuernas."
+        id: "d2",
+        title: "Día 2 · Espalda y Piernas",
+        subtitle: "Fuerza piernas + Cadena posterior + Dorsal",
+        type: "Fuerza",
+        tagClass: "tag-fuerza",
+        cardioTip: "Si la lumbar quedó cargada por sentadillas/peso muerto, bajá inclinación a 6 para sostener 120 BPM.",
+        exercises: [
+          {
+            id: "sentadillas",
+            name: "1. Sentadillas con Barra",
+            sets: 4,
+            reps: "8–10 reps",
+            rir: "Top RIR 1–2 · Resto RIR 2–3",
+            rest: "2:00 min",
+            defaultKg: 80,
+            defaultReps: 9,
+            why: "Estímulo muscular y metabólico global.",
+            cues: ["1 serie principal pesada a RIR 1–2; el resto fluido a RIR 2–3."]
+          },
+          {
+            id: "dominadas_jalon",
+            name: "2. Dominadas o Jalón al Pecho (Ancho)",
+            sets: 4,
+            reps: "8–10 reps",
+            rir: "RIR 1–2",
+            rest: "90 seg",
+            defaultKg: "",
+            defaultReps: 9,
+            why: "Abre el dorsal ancho para achicar visualmente la cintura.",
+            cues: ["Llevá los codos hacia los bolsillos; no tires con los bíceps."]
+          },
+          {
+            id: "peso_muerto_rumano",
+            name: "3. Peso Muerto Rumano (Femoral)",
+            sets: 4,
+            reps: "8–10 reps",
+            rir: "RIR 2",
+            rest: "90 seg",
+            defaultKg: "",
+            defaultReps: 10,
+            why: "Equilibra femorales y glúteos frente al cuádriceps.",
+            cues: ["Cadera hacia atrás con rodillas semibloqueadas hasta estirar isquios."]
+          },
+          {
+            id: "remo_pecho",
+            name: "4. Remo con Apoyo en Pecho",
+            sets: 3,
+            reps: "8–10 reps",
+            rir: "RIR 2",
+            rest: "90 seg",
+            defaultKg: "",
+            defaultReps: 10,
+            why: "Densidad de espalda media sin fatigar la zona lumbar.",
+            cues: ["Juntá escápulas atrás en cada repetición."]
+          },
+          {
+            id: "curl_biceps",
+            name: "5. Curl de Bíceps (Barra W/Mancuernas)",
+            sets: 3,
+            reps: "10–12 reps",
+            rir: "RIR 2",
+            rest: "60 seg",
+            defaultKg: "",
+            defaultReps: 10,
+            why: "Trabajo directo de bíceps.",
+            cues: ["Sin balanceo lumbar; bajada controlada."]
+          }
         ]
       },
       {
-        name: "3. Press Militar (Barra o Mancuernas)",
-        sets: 3,
-        reps: "6–8 reps",
-        rir: "RIR 1–2",
-        rest: "2:00 min",
-        defaultNote: "50 kg x 8",
-        why: "Construye densidad y fuerza estructural en el hombro.",
-        cues: [
-          "Apretá glúteos y abdomen para no arquear la zona lumbar al empujar.",
-          "Frená cuando sientas que te quedan 1 o 2 repeticiones limpias (RIR 1–2)."
+        id: "d3",
+        title: "Día 3 · Pecho, Hombro y Core",
+        subtitle: "Estética y redondez sin fatiga neural",
+        type: "Estética",
+        tagClass: "tag-estetica",
+        cardioTip: "25–30 min de cinta Zona 2 (115–125 BPM).",
+        exercises: [
+          {
+            id: "press_inclinado_maq",
+            name: "1. Press Inclinado (Máquina/Multipower)",
+            sets: 3,
+            reps: "8–10 reps",
+            rir: "RIR 2–3",
+            rest: "90 seg",
+            defaultKg: "",
+            defaultReps: 10,
+            why: "Frecuencia 2 de pectoral con estabilidad guiada.",
+            cues: ["Guardá 2–3 repeticiones en reserva."]
+          },
+          {
+            id: "aperturas_polea",
+            name: "2. Aperturas en Polea / Contractora",
+            sets: 3,
+            reps: "12–15 reps",
+            rir: "RIR 2",
+            rest: "60–75 seg",
+            defaultKg: "",
+            defaultReps: 12,
+            why: "Tensión constante para corte pectoral.",
+            cues: ["Codos semiflexionados fijos durante todo el recorrido."]
+          },
+          {
+            id: "vuelos_polea",
+            name: "3. Vuelos Laterales en Polea Baja",
+            sets: 4,
+            reps: "12–15 reps",
+            rir: "RIR 1–2",
+            rest: "60 seg",
+            defaultKg: "",
+            defaultReps: 14,
+            why: "Redondea el deltoides lateral con tensión continua.",
+            cues: ["No encojas los trapecios al subir."]
+          },
+          {
+            id: "face_pulls",
+            name: "4. Face Pulls o Pájaros (Posterior)",
+            sets: 4,
+            reps: "15 reps",
+            rir: "RIR 2",
+            rest: "60 seg",
+            defaultKg: "",
+            defaultReps: 15,
+            why: "Abre postura y protege el manguito rotador.",
+            cues: ["Llevá la soga hacia la frente rotando pulgares atrás."]
+          },
+          {
+            id: "plancha_core",
+            name: "5. Plancha Abdominal RKC / Rueda",
+            sets: 3,
+            reps: "35–45 seg",
+            rir: "Firme",
+            rest: "60 seg",
+            defaultKg: 0,
+            defaultReps: 40,
+            why: "Aplana abdomen bajo sin ensanchar cintura (en Reps anotá segundos).",
+            cues: ["Apretá glúteos y abdomen fuerte exhalando despacio."]
+          }
         ]
       },
       {
-        name: "4. Vuelos Laterales con Mancuernas",
-        sets: 4,
-        reps: "12–15 reps",
-        rir: "RIR 1–2",
-        rest: "60–75 seg",
-        defaultNote: "",
-        why: "CLAVE ESTÉTICA: ensancha la cabeza lateral del deltoides para crear contraste visual frente a la cintura (efecto V).",
-        cues: [
-          "Subí los codos hacia los costados (no hacia adelante) hasta la altura de los hombros, sin balancear el torso.",
-          "Sacamos vuelos frontales: tus 3 presses anteriores ya cubren de sobra la parte frontal."
-        ]
-      },
-      {
-        name: "5. Extensión de Tríceps en Polea (Soga o Barra)",
-        sets: 3,
-        reps: "10–12 reps",
-        rir: "RIR 2",
-        rest: "60 seg",
-        defaultNote: "",
-        why: "Mantiene tono y volumen en la parte posterior del brazo y asiste al press plano.",
-        cues: [
-          "Codos pegados a las costillas sin adelantarlos al subir.",
-          "Extendé completo abajo apretando el tríceps 1 segundo."
+        id: "d4",
+        title: "Día 4 · Espalda, Piernas y Brazos",
+        subtitle: "Bombeo estético sin carga axial",
+        type: "Estética",
+        tagClass: "tag-estetica",
+        cardioTip: "20–25 min de cinta suave a 115–120 BPM.",
+        exercises: [
+          {
+            id: "jalon_neutro",
+            name: "1. Jalón al Pecho Agarre Neutro",
+            sets: 4,
+            reps: "10–12 reps",
+            rir: "RIR 2",
+            rest: "75 seg",
+            defaultKg: "",
+            defaultReps: 12,
+            why: "Enfoca inserción baja del dorsal.",
+            cues: ["Sacá pecho hacia el triángulo al bajar."]
+          },
+          {
+            id: "prensa_45",
+            name: "2. Prensa 45° o Sentadilla Búlgara",
+            sets: 3,
+            reps: "10–12 reps",
+            rir: "RIR 2–3",
+            rest: "90 seg",
+            defaultKg: "",
+            defaultReps: 12,
+            why: "Carga fuerte de piernas cuidando la columna.",
+            cues: ["No despegues la cola del respaldo abajo."]
+          },
+          {
+            id: "camilla_isquios",
+            name: "3. Camilla de Isquios (Leg Curl)",
+            sets: 3,
+            reps: "12–15 reps",
+            rir: "RIR 1–2",
+            rest: "60 seg",
+            defaultKg: "",
+            defaultReps: 12,
+            why: "Aislamiento de femorales.",
+            cues: ["Cadera pegada al banco al flexionar."]
+          },
+          {
+            id: "sillon_cuadriceps",
+            name: "4. Sillón de Cuádriceps",
+            sets: 3,
+            reps: "12–15 reps",
+            rir: "RIR 1–2",
+            rest: "60 seg",
+            defaultKg: "",
+            defaultReps: 12,
+            why: "Detalle y corte muscular del muslo.",
+            cues: ["Pausa de 1 seg arriba apretando el cuádriceps."]
+          },
+          {
+            id: "remo_polea_baja",
+            name: "5. Remo en Polea Baja",
+            sets: 3,
+            reps: "10–12 reps",
+            rir: "RIR 2",
+            rest: "75 seg",
+            defaultKg: "",
+            defaultReps: 12,
+            why: "Densidad dorsal en Frecuencia 2.",
+            cues: ["Espalda neutra sin balancearse."]
+          },
+          {
+            id: "gemelos_martillo",
+            name: "6. Superserie: Gemelos + Martillo",
+            sets: 3,
+            reps: "15 + 12 reps",
+            rir: "RIR 1–2",
+            rest: "60 seg",
+            defaultKg: "",
+            defaultReps: 15,
+            why: "Remate estético de pantorrillas y brazos.",
+            cues: ["Pausa de 1 seg abajo en gemelos para evitar rebote."]
+          }
         ]
       }
     ]
   },
   {
-    id: "d2",
-    title: "Día 2 · Espalda y Piernas",
-    subtitle: "Fuerza de piernas + Cadena posterior + Dorsal ancho",
-    type: "Fuerza",
-    tagClass: "tag-fuerza",
-    cardioTip: "Como hiciste sentadillas y peso muerto, si sentís cargada la zona lumbar bajá la inclinación de la cinta a 6 y subí un poco el paso para mantener 120 BPM.",
-    exercises: [
+    id: "deload_rir3",
+    name: "Plan B · Semana Descarga (RIR 3-4)",
+    days: [
       {
-        name: "1. Sentadillas con Barra",
-        sets: 4,
-        reps: "8–10 reps",
-        rir: "Top Set RIR 1–2 · Resto RIR 2–3",
-        rest: "2:00 min",
-        defaultNote: "80 kg x 9",
-        why: "Gran gasto energético y estímulo hormonal/muscular para sostener masa magra.",
-        cues: [
-          "1 serie principal con tus 80 kg frenando 1–2 reps antes del fallo técnico; el resto fluido a RIR 2–3.",
-          "Mantené el pecho arriba y controlá la bajada."
+        id: "d1",
+        title: "Día 1 · Empujes Suaves (Deload)",
+        subtitle: "Semana 5 de descarga articular · 60% volumen",
+        type: "Estética",
+        tagClass: "tag-estetica",
+        cardioTip: "25 min caminata suave en Zona 2 (115 BPM).",
+        exercises: [
+          {
+            id: "press_banca",
+            name: "1. Press de Banca Plano (Barra)",
+            sets: 3,
+            reps: "6 reps",
+            rir: "RIR 3–4 (Fluido)",
+            rest: "90 seg",
+            defaultKg: 70,
+            defaultReps: 6,
+            why: "Mantiene patrón neuromuscular dejando descansar tendones.",
+            cues: ["Mové el peso rápido y controlado, lejos del fallo."]
+          },
+          {
+            id: "press_militar",
+            name: "2. Press Militar (Mancuernas)",
+            sets: 2,
+            reps: "8 reps",
+            rir: "RIR 3–4",
+            rest: "90 seg",
+            defaultKg: 40,
+            defaultReps: 8,
+            why: "Descarga de hombros.",
+            cues: ["Técnica estricta sin fatiga."]
+          },
+          {
+            id: "vuelos_laterales",
+            name: "3. Vuelos Laterales",
+            sets: 3,
+            reps: "12 reps",
+            rir: "RIR 3",
+            rest: "60 seg",
+            defaultKg: "",
+            defaultReps: 12,
+            why: "Bombeo suave.",
+            cues: ["Controlado."]
+          }
         ]
       },
       {
-        name: "2. Dominadas o Jalón al Pecho (Agarre Ancho)",
-        sets: 4,
-        reps: "8–10 reps",
-        rir: "RIR 1–2",
-        rest: "90 seg",
-        defaultNote: "",
-        why: "CLAVE ESTÉTICA: abre el dorsal ancho para dar amplitud de espalda y que la cintura se vea más estrecha.",
-        cues: [
-          "Iniciá el movimiento bajando los hombros (depresión escapular) y llevando los codos hacia los bolsillos.",
-          "No tires con los bíceps; pensá en tus manos como ganchos."
+        id: "d2",
+        title: "Día 2 · Tracción y Piernas (Deload)",
+        subtitle: "Recuperación de SNC y zona lumbar",
+        type: "Estética",
+        tagClass: "tag-estetica",
+        cardioTip: "25 min caminata suave en Zona 2 (115 BPM).",
+        exercises: [
+          {
+            id: "sentadillas",
+            name: "1. Sentadillas con Barra",
+            sets: 3,
+            reps: "8 reps",
+            rir: "RIR 3–4",
+            rest: "90 seg",
+            defaultKg: 65,
+            defaultReps: 8,
+            why: "Lubrica cadera y rodillas sin estrés.",
+            cues: ["Frená cuando todavía te sobran 3 o 4 reps."]
+          },
+          {
+            id: "dominadas_jalon",
+            name: "2. Jalón al Pecho",
+            sets: 3,
+            reps: "10 reps",
+            rir: "RIR 3",
+            rest: "75 seg",
+            defaultKg: "",
+            defaultReps: 10,
+            why: "Tracción suave.",
+            cues: ["Estiramiento completo arriba."]
+          },
+          {
+            id: "camilla_isquios",
+            name: "3. Camilla de Isquios",
+            sets: 2,
+            reps: "12 reps",
+            rir: "RIR 3",
+            rest: "60 seg",
+            defaultKg: "",
+            defaultReps: 12,
+            why: "Irrigación femoral.",
+            cues: ["Fluido."]
+          }
         ]
       },
       {
-        name: "3. Peso Muerto Rumano (Mancuernas o Barra)",
-        sets: 4,
-        reps: "8–10 reps",
-        rir: "RIR 2",
-        rest: "90 seg",
-        defaultNote: "",
-        why: "EQUILIBRIO ESTÉTICO: trabaja femorales y glúteos, compensando el dominio de cuádriceps y mejorando el perfil de la pierna.",
-        cues: [
-          "Rodillas semibloqueadas (apenas flexionadas) y cadera hacia atrás como queriendo tocar una pared.",
-          "Bajá hasta sentir tensión fuerte en el femoral sin redondear la espalda."
+        id: "d3",
+        title: "Día 3 · Torso y Core (Deload)",
+        subtitle: "Movilidad y control",
+        type: "Estética",
+        tagClass: "tag-estetica",
+        cardioTip: "25 min caminata en Zona 2.",
+        exercises: [
+          {
+            id: "press_inclinado_maq",
+            name: "1. Press Inclinado Máquina",
+            sets: 2,
+            reps: "10 reps",
+            rir: "RIR 3–4",
+            rest: "75 seg",
+            defaultKg: "",
+            defaultReps: 10,
+            why: "Estímulo liviano.",
+            cues: ["Fluido."]
+          },
+          {
+            id: "face_pulls",
+            name: "2. Face Pulls en Polea",
+            sets: 3,
+            reps: "15 reps",
+            rir: "RIR 3",
+            rest: "60 seg",
+            defaultKg: "",
+            defaultReps: 15,
+            why: "Salud escapular.",
+            cues: ["Controlado."]
+          },
+          {
+            id: "plancha_core",
+            name: "3. Plancha Abdominal",
+            sets: 2,
+            reps: "35 seg",
+            rir: "Firme",
+            rest: "60 seg",
+            defaultKg: 0,
+            defaultReps: 35,
+            why: "Activación core.",
+            cues: ["Respiración controlada."]
+          }
         ]
       },
       {
-        name: "4. Remo con Apoyo en Pecho (Máquina o Banco)",
-        sets: 3,
-        reps: "8–10 reps",
-        rir: "RIR 2",
-        rest: "90 seg",
-        defaultNote: "",
-        why: "Da densidad a la espalda media y corrige postura sin fatigar la zona lumbar ya trabajada.",
-        cues: [
-          "Apoyá firme el esternón en el pad.",
-          "Juntá las escápulas atrás en cada repetición."
-        ]
-      },
-      {
-        name: "5. Curl de Bíceps (Barra W o Mancuernas)",
-        sets: 3,
-        reps: "10–12 reps",
-        rir: "RIR 2",
-        rest: "60 seg",
-        defaultNote: "",
-        why: "Trabajo directo de brazos aprovechando que ya entraron en calor con los tirones.",
-        cues: [
-          "Sin balanceo lumbar; subí explosivo y bajá controlando en 2 segundos."
-        ]
-      }
-    ]
-  },
-  {
-    id: "d3",
-    title: "Día 3 · Pecho, Hombro y Core",
-    subtitle: "Estética, redondez de hombros y control abdominal",
-    type: "Estética",
-    tagClass: "tag-estetica",
-    cardioTip: "Excelente día para completar 25–30 min de cinta en Zona 2 (115–125 BPM) sin fatiga en piernas.",
-    exercises: [
-      {
-        name: "1. Press Inclinado en Máquina o Multipower",
-        sets: 3,
-        reps: "8–10 reps",
-        rir: "RIR 2–3",
-        rest: "90 seg",
-        defaultNote: "",
-        why: "Frecuencia 2 de pectoral con estabilidad guiada para acumular calidad sin estresar el hombro.",
-        cues: [
-          "Movimiento fluido y controlado, guardando 2 a 3 repeticiones en reserva."
-        ]
-      },
-      {
-        name: "2. Aperturas en Polea (Cruces) o Contractora",
-        sets: 3,
-        reps: "12–15 reps",
-        rir: "RIR 2",
-        rest: "60–75 seg",
-        defaultNote: "",
-        why: "Tensión constante en todo el recorrido para marcar el corte interno y externo del pectoral.",
-        cues: [
-          "Mantené una ligera flexión fija en los codos y sentí el estiramiento al abrir."
-        ]
-      },
-      {
-        name: "3. Vuelos Laterales en Polea Baja",
-        sets: 4,
-        reps: "12–15 reps",
-        rir: "RIR 1–2",
-        rest: "60 seg",
-        defaultNote: "",
-        why: "La polea mantiene tensión desde el inicio del movimiento, ideal para redondear el deltoides lateral.",
-        cues: [
-          "Pasá el cable por detrás o por delante del cuerpo según comodidad, sin encoger los trapecios."
-        ]
-      },
-      {
-        name: "4. Face Pulls en Polea o Pájaros",
-        sets: 4,
-        reps: "15 reps",
-        rir: "RIR 2",
-        rest: "60 seg",
-        defaultNote: "",
-        why: "Trabaja deltoides posterior y manguito rotador: abre la postura y mejora la vista de perfil y espalda.",
-        cues: [
-          "Llevá la soga hacia la frente separando las manos y rotando los pulgares hacia atrás."
-        ]
-      },
-      {
-        name: "5. Core: Plancha Abdominal RKC o Rueda",
-        sets: 3,
-        reps: "30–45 seg",
-        rir: "Firme",
-        rest: "60 seg",
-        defaultNote: "",
-        why: "Activa el transverso abdominal (faja natural) para aplanar el abdomen bajo sin ensanchar la cintura con cargas.",
-        cues: [
-          "En plancha: apretá glúteos y llevá los codos hacia los pies (tensión máxima) durante 30–45 segundos.",
-          "Soltá el aire despacio para activar la musculatura profunda."
-        ]
-      }
-    ]
-  },
-  {
-    id: "d4",
-    title: "Día 4 · Espalda, Piernas y Brazos",
-    subtitle: "Estética y bombeo muscular sin carga axial en columna",
-    type: "Estética",
-    tagClass: "tag-estetica",
-    cardioTip: "Si venís de entrenar 2 días seguidos, cerrá con 20–25 min de cinta suave a 115–120 BPM para oxidar grasa sin acumular cansancio.",
-    exercises: [
-      {
-        name: "1. Jalón al Pecho Agarre Neutro (Triángulo)",
-        sets: 4,
-        reps: "10–12 reps",
-        rir: "RIR 2",
-        rest: "75–90 seg",
-        defaultNote: "",
-        why: "Enfoca la inserción baja del dorsal ancho, completando la silueta en V.",
-        cues: [
-          "Sacá pecho hacia el triángulo al bajar y controlá el retorno hasta estirar arriba."
-        ]
-      },
-      {
-        name: "2. Prensa 45° o Sentadilla Búlgara",
-        sets: 3,
-        reps: "10–12 reps",
-        rir: "RIR 2–3",
-        rest: "90 seg",
-        defaultNote: "",
-        why: "Permite trabajar piernas pesado y con buen volumen sin volver a cargar barra sobre la columna.",
-        cues: [
-          "No despegues el sacro (cola) del respaldo al bajar en la prensa."
-        ]
-      },
-      {
-        name: "3. Camilla de Isquios (Leg Curl)",
-        sets: 3,
-        reps: "12–15 reps",
-        rir: "RIR 1–2",
-        rest: "60–75 seg",
-        defaultNote: "",
-        why: "Aislamiento puro de femorales para equilibrar el volumen del muslo.",
-        cues: [
-          "Mantené la cadera pegada al banco al flexionar; no levantes la cola."
-        ]
-      },
-      {
-        name: "4. Sillón de Cuádriceps",
-        sets: 3,
-        reps: "12–15 reps",
-        rir: "RIR 1–2",
-        rest: "60–75 seg",
-        defaultNote: "",
-        why: "Detalle y corte muscular en el cuádriceps con cero estrés articular en columna.",
-        cues: [
-          "Pausa de 1 segundo arriba con la pierna extendida apretando el muslo."
-        ]
-      },
-      {
-        name: "5. Remo en Polea Baja",
-        sets: 3,
-        reps: "10–12 reps",
-        rir: "RIR 2",
-        rest: "75 seg",
-        defaultNote: "",
-        why: "Segundo estímulo semanal de tracción horizontal para densidad de espalda.",
-        cues: [
-          "Espalda neutra sin balancearse hacia atrás como un péndulo."
-        ]
-      },
-      {
-        name: "6. Superserie: Gemelos + Bíceps Martillo",
-        sets: 3,
-        reps: "15 + 12 reps",
-        rir: "RIR 1–2",
-        rest: "60 seg",
-        defaultNote: "",
-        why: "Remate estético de pantorrillas y braquial del brazo.",
-        cues: [
-          "En gemelos: pausa de 1 segundo abajo estirando el talón de Aquiles para evitar rebote elástico."
+        id: "d4",
+        title: "Día 4 · Full Body Liviano (Deload)",
+        subtitle: "Cierre de semana de descarga",
+        type: "Estética",
+        tagClass: "tag-estetica",
+        cardioTip: "25 min caminata en Zona 2.",
+        exercises: [
+          {
+            id: "prensa_45",
+            name: "1. Prensa 45°",
+            sets: 2,
+            reps: "12 reps",
+            rir: "RIR 3–4",
+            rest: "75 seg",
+            defaultKg: "",
+            defaultReps: 12,
+            why: "Bombeo sin carga axial.",
+            cues: ["Fluido."]
+          },
+          {
+            id: "remo_polea_baja",
+            name: "2. Remo en Polea Baja",
+            sets: 2,
+            reps: "12 reps",
+            rir: "RIR 3",
+            rest: "60 seg",
+            defaultKg: "",
+            defaultReps: 12,
+            why: "Postura.",
+            cues: ["Controlado."]
+          }
         ]
       }
     ]
@@ -865,14 +1154,51 @@ const ROUTINE = [
 ];
 
 let currentTab = 0;
-let state = JSON.parse(localStorage.getItem('rutina_estetica_51_v1') || '{}');
+let state = JSON.parse(localStorage.getItem('fit51_os_v2') || '{}');
+if (!state.routines) state.routines = JSON.parse(JSON.stringify(DEFAULT_ROUTINES));
+if (!state.activeRoutineId) state.activeRoutineId = state.routines[0].id;
 if (!state.checks) state.checks = {};
-if (!state.notes) state.notes = {};
+if (!state.inputs) state.inputs = {};
 if (!state.cardio) state.cardio = {};
-if (!state.weights) state.weights = [{ date: "Inicio", val: "82.0 kg" }];
+if (!state.records) state.records = [
+  { id: 1, date: "Inicio", exId: "press_banca", exName: "Press de Banca Plano", kg: 80, reps: 5 },
+  { id: 2, date: "Inicio", exId: "press_militar", exName: "Press Militar", kg: 50, reps: 8 },
+  { id: 3, date: "Inicio", exId: "sentadillas", exName: "Sentadillas con Barra", kg: 80, reps: 10 }
+];
+if (!state.weights) state.weights = [{ date: "Inicio", val: 82.0 }];
+if (!state.fontScale) state.fontScale = 0;
+
+function applyFontScale() {
+  document.documentElement.classList.remove('font-lg', 'font-xl');
+  if (state.fontScale === 1) document.documentElement.classList.add('font-lg');
+  if (state.fontScale === 2) document.documentElement.classList.add('font-xl');
+}
+
+function cycleFontSize() {
+  state.fontScale = (state.fontScale + 1) % 3;
+  applyFontScale();
+  saveState();
+}
 
 function saveState() {
-  localStorage.setItem('rutina_estetica_51_v1', JSON.stringify(state));
+  localStorage.setItem('fit51_os_v2', JSON.stringify(state));
+}
+
+function getActiveRoutine() {
+  return state.routines.find(r => r.id === state.activeRoutineId) || state.routines[0];
+}
+
+function renderRoutineSelector() {
+  const sel = document.getElementById('routine-select');
+  sel.innerHTML = state.routines.map(r =>
+    `<option value="${r.id}" ${r.id === state.activeRoutineId ? 'selected' : ''}>${r.name}</option>`
+  ).join('');
+}
+
+function selectRoutine(id) {
+  state.activeRoutineId = id;
+  saveState();
+  render();
 }
 
 function switchTab(idx) {
@@ -889,31 +1215,81 @@ function toggleCard(cardId) {
   if (el) el.classList.toggle('open');
 }
 
+function updateInput(key, field, val) {
+  if (!state.inputs[key]) state.inputs[key] = {};
+  state.inputs[key][field] = val;
+  saveState();
+}
+
 function toggleCheck(key) {
   state.checks[key] = !state.checks[key];
   saveState();
   render();
 }
 
-function updateNote(key, val) {
-  state.notes[key] = val;
-  saveState();
-}
-
-function toggleCardio(dayId) {
-  state.cardio[dayId] = !state.cardio[dayId];
+function toggleCardio(dayKey) {
+  state.cardio[dayKey] = !state.cardio[dayKey];
   saveState();
   render();
 }
 
+function getBestRecord(exId) {
+  const list = state.records.filter(r => r.exId === exId);
+  if (!list.length) return null;
+  return list.reduce((best, cur) => {
+    const estCur = cur.kg * (1 + cur.reps / 30);
+    const estBest = best.kg * (1 + best.reps / 30);
+    return estCur > estBest ? cur : best;
+  });
+}
+
+function saveExerciseMark(routineId, dayId, eIdx) {
+  const routine = getActiveRoutine();
+  const day = routine.days.find(d => d.id === dayId);
+  const ex = day.exercises[eIdx];
+  let bestSet = null;
+
+  for (let s = 0; s < ex.sets; s++) {
+    const k = `${routineId}_${dayId}_e${eIdx}_s${s}`;
+    const inp = state.inputs[k] || {};
+    const kgVal = parseFloat(inp.kg !== undefined ? inp.kg : ex.defaultKg);
+    const repsVal = parseInt(inp.reps !== undefined ? inp.reps : ex.defaultReps, 10);
+    if (!isNaN(kgVal) && !isNaN(repsVal) && repsVal > 0) {
+      if (!bestSet || (kgVal * (1 + repsVal / 30)) > (bestSet.kg * (1 + bestSet.reps / 30))) {
+        bestSet = { kg: kgVal, reps: repsVal };
+      }
+    }
+  }
+
+  if (!bestSet) {
+    alert("Completá primero los KG y las REPS en al menos una serie.");
+    return;
+  }
+
+  const now = new Date();
+  const dateStr = `${now.getDate()}/${now.getMonth() + 1}`;
+  state.records.unshift({
+    id: Date.now(),
+    date: dateStr,
+    exId: ex.id,
+    exName: ex.name.replace(/^\d+\.\s*/, ''),
+    kg: bestSet.kg,
+    reps: bestSet.reps
+  });
+  saveState();
+  render();
+  alert(`Marca guardada: ${bestSet.kg} kg × ${bestSet.reps} reps`);
+}
+
 function resetDayChecks(dayIdx) {
-  const day = ROUTINE[dayIdx];
+  const routine = getActiveRoutine();
+  const day = routine.days[dayIdx];
   day.exercises.forEach((ex, eIdx) => {
     for (let s = 0; s < ex.sets; s++) {
-      delete state.checks[`${day.id}_e${eIdx}_s${s}`];
+      delete state.checks[`${routine.id}_${day.id}_e${eIdx}_s${s}`];
     }
   });
-  delete state.cardio[day.id];
+  delete state.cardio[`${routine.id}_${day.id}`];
   saveState();
   render();
 }
@@ -923,9 +1299,75 @@ function addWeight() {
   const val = parseFloat(inp.value.replace(',', '.'));
   if (!val || val < 40 || val > 150) return;
   const today = new Date();
-  const dateStr = `${today.getDate()}/${today.getMonth()+1}`;
-  state.weights.unshift({ date: dateStr, val: `${val.toFixed(1)} kg` });
-  if (state.weights.length > 25) state.weights.pop();
+  const dateStr = `${today.getDate()}/${today.getMonth() + 1}`;
+  state.weights.unshift({ date: dateStr, val: parseFloat(val.toFixed(1)) });
+  saveState();
+  render();
+}
+
+function deleteRecord(id) {
+  state.records = state.records.filter(r => r.id !== id);
+  saveState();
+  render();
+}
+
+function createNewRoutine() {
+  const nameInput = document.getElementById('new-routine-name');
+  const cloneBase = document.getElementById('clone-base').checked;
+  const title = (nameInput.value || '').trim();
+  if (!title) {
+    alert("Escribí un nombre para la nueva rutina.");
+    return;
+  }
+  const newId = 'rut_' + Date.now();
+  const baseDays = cloneBase
+    ? JSON.parse(JSON.stringify(getActiveRoutine().days))
+    : JSON.parse(JSON.stringify(DEFAULT_ROUTINES[0].days));
+
+  state.routines.push({
+    id: newId,
+    name: title,
+    days: baseDays
+  });
+  state.activeRoutineId = newId;
+  saveState();
+  renderRoutineSelector();
+  switchTab(0);
+}
+
+function renameActiveRoutine() {
+  const routine = getActiveRoutine();
+  const newName = prompt("Nuevo nombre para esta rutina:", routine.name);
+  if (newName && newName.trim()) {
+    routine.name = newName.trim();
+    saveState();
+    renderRoutineSelector();
+    render();
+  }
+}
+
+function addCustomExercise(dayIdx) {
+  const name = prompt("Nombre del nuevo ejercicio (ej: Fondos en paralelas):");
+  if (!name || !name.trim()) return;
+  const sets = parseInt(prompt("Cantidad de series (ej: 3):", "3"), 10) || 3;
+  const reps = prompt("Rango de repeticiones (ej: 10-12 reps):", "10-12 reps") || "10-12 reps";
+  const rir = prompt("Esfuerzo RIR (ej: RIR 2):", "RIR 2") || "RIR 2";
+
+  const routine = getActiveRoutine();
+  const day = routine.days[dayIdx];
+  const exNum = day.exercises.length + 1;
+  day.exercises.push({
+    id: 'ex_' + Date.now(),
+    name: `${exNum}. ${name.trim()}`,
+    sets: sets,
+    reps: reps,
+    rir: rir,
+    rest: "90 seg",
+    defaultKg: "",
+    defaultReps: "",
+    why: "Ejercicio personalizado agregado a tu plan.",
+    cues: ["Mantené técnica controlada y respetá el RIR objetivo."]
+  });
   saveState();
   render();
 }
@@ -934,7 +1376,7 @@ function exportBackup() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'backup_rutina_51.json';
+  a.download = 'fit51_backup.json';
   a.click();
 }
 
@@ -948,8 +1390,9 @@ function importBackup(event) {
       if (parsed && typeof parsed === 'object') {
         state = parsed;
         saveState();
+        renderRoutineSelector();
         render();
-        alert('Datos restaurados correctamente.');
+        alert('Datos restaurados.');
       }
     } catch (err) {
       alert('Archivo inválido.');
@@ -960,20 +1403,24 @@ function importBackup(event) {
 
 function render() {
   const container = document.getElementById('app-content');
-
   if (currentTab === 4) {
-    renderGuide(container);
+    renderStats(container);
+    return;
+  }
+  if (currentTab === 5) {
+    renderManager(container);
     return;
   }
 
-  const day = ROUTINE[currentTab];
+  const routine = getActiveRoutine();
+  const day = routine.days[currentTab];
   let totalSets = 0;
   let doneSets = 0;
 
   day.exercises.forEach((ex, eIdx) => {
     for (let s = 0; s < ex.sets; s++) {
       totalSets++;
-      if (state.checks[`${day.id}_e${eIdx}_s${s}`]) doneSets++;
+      if (state.checks[`${routine.id}_${day.id}_e${eIdx}_s${s}`]) doneSets++;
     }
   });
 
@@ -990,7 +1437,7 @@ function render() {
       </div>
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span>Series completadas: ${doneSets}/${totalSets}</span>
+          <span>Series: ${doneSets}/${totalSets}</span>
           <span>${pct}%</span>
         </div>
         <div class="progress-bar">
@@ -1001,23 +1448,32 @@ function render() {
   `;
 
   day.exercises.forEach((ex, eIdx) => {
-    const cardId = `card_${day.id}_${eIdx}`;
+    const cardId = `card_${routine.id}_${day.id}_${eIdx}`;
     let exDone = 0;
     for (let s = 0; s < ex.sets; s++) {
-      if (state.checks[`${day.id}_e${eIdx}_s${s}`]) exDone++;
+      if (state.checks[`${routine.id}_${day.id}_e${eIdx}_s${s}`]) exDone++;
     }
     const isCompleted = exDone === ex.sets;
     const wasOpen = document.getElementById(cardId)?.classList.contains('open');
+    const best = getBestRecord(ex.id);
+    const bestHtml = best
+      ? `<span class="ex-best-badge">🏆 Mejor marca: ${best.kg} kg × ${best.reps} reps (${best.date})</span>`
+      : '';
 
     let setsHtml = '';
     for (let s = 0; s < ex.sets; s++) {
-      const k = `${day.id}_e${eIdx}_s${s}`;
+      const k = `${routine.id}_${day.id}_e${eIdx}_s${s}`;
       const checked = !!state.checks[k];
-      const noteVal = state.notes[k] !== undefined ? state.notes[k] : (s === 0 ? ex.defaultNote : '');
+      const inp = state.inputs[k] || {};
+      const kgVal = inp.kg !== undefined ? inp.kg : (s === 0 ? ex.defaultKg : '');
+      const repsVal = inp.reps !== undefined ? inp.reps : (s === 0 ? ex.defaultReps : '');
+
       setsHtml += `
         <div class="set-row">
-          <span class="set-label">Serie ${s + 1}</span>
-          <input class="set-input" type="text" placeholder="Ej: 80 kg x 5" value="${noteVal}" onchange="updateNote('${k}', this.value)">
+          <span class="set-label">S${s + 1}</span>
+          <input class="num-input" type="number" step="0.5" placeholder="KG" value="${kgVal}" onchange="updateInput('${k}', 'kg', this.value)">
+          <span class="x-sep">×</span>
+          <input class="num-input" type="number" step="1" placeholder="REPS" value="${repsVal}" onchange="updateInput('${k}', 'reps', this.value)">
           <button class="set-check ${checked ? 'checked' : ''}" onclick="toggleCheck('${k}')">✓</button>
         </div>
       `;
@@ -1030,8 +1486,9 @@ function render() {
         <div class="ex-header" onclick="toggleCard('${cardId}')">
           <div class="ex-main-info">
             <div class="ex-num-name">${isCompleted ? '✅ ' : ''}${ex.name}</div>
+            ${bestHtml}
             <div class="ex-pills">
-              <span class="pill">${ex.sets} x ${ex.reps}</span>
+              <span class="pill">${ex.sets} × ${ex.reps}</span>
               <span class="pill pill-rir">${ex.rir}</span>
               <span class="pill pill-rest">⏱ ${ex.rest}</span>
             </div>
@@ -1040,76 +1497,140 @@ function render() {
         </div>
         <div class="ex-details">
           <div class="tech-box">
-            <strong>Objetivo Estético / Técnico</strong>
+            <strong>Objetivo & Ejecución</strong>
             ${ex.why}
             <ul class="tech-cue">${cuesHtml}</ul>
           </div>
+          <div class="format-hint">📌 Siempre 1° KG (mancuerna/máquina/barra) × 2° REPS</div>
           <div class="sets-grid">${setsHtml}</div>
+          <button class="btn-save-mark" onclick="saveExerciseMark('${routine.id}', '${day.id}', ${eIdx})">💾 Guardar Mejor Marca de Hoy</button>
         </div>
       </div>
     `;
   });
 
-  const cardioDone = !!state.cardio[day.id];
+  const cardioKey = `${routine.id}_${day.id}`;
+  const cardioDone = !!state.cardio[cardioKey];
   html += `
     <div class="cardio-card">
       <div class="cardio-top">
         <div>
-          <div class="cardio-title">🏃‍♂️ Remate Zona 2 (Quema de grasa)</div>
+          <div class="cardio-title">🏃‍♂️ Remate Zona 2 (115–125 BPM)</div>
           <p class="cardio-desc">${day.cardioTip}</p>
         </div>
-        <button class="set-check ${cardioDone ? 'checked' : ''}" style="width:44px; height:44px; flex-shrink:0;" onclick="toggleCardio('${day.id}')">✓</button>
+        <button class="set-check ${cardioDone ? 'checked' : ''}" style="width:46px; height:46px; flex-shrink:0;" onclick="toggleCardio('${cardioKey}')">✓</button>
       </div>
     </div>
-    <button class="btn-reset" onclick="resetDayChecks(${currentTab})">↺ Limpiar tildes de este día (mantiene tus kilos guardados)</button>
+    <button class="btn-reset" onclick="addCustomExercise(${currentTab})">+ Agregar ejercicio a este día</button>
+    <button class="btn-reset" onclick="resetDayChecks(${currentTab})">↺ Limpiar tildes de hoy (mantiene KG y marcas)</button>
   `;
 
   container.innerHTML = html;
 }
 
-function renderGuide(container) {
+function renderStats(container) {
+  const curWeight = state.weights.length ? state.weights[0].val : 82.0;
+  const diffWeight = (curWeight - 82.0).toFixed(1);
+  const diffLabel = diffWeight <= 0 ? `${diffWeight} kg` : `+${diffWeight} kg`;
+
+  const bestBanca = getBestRecord("press_banca");
+  const bestSent = getBestRecord("sentadillas");
+  const bestMilitar = getBestRecord("press_militar");
+
+  const recordsHtml = state.records.map(r => {
+    const rm1 = Math.round(r.kg * (1 + r.reps / 30));
+    return `
+      <div class="hist-item">
+        <div>
+          <strong>${r.exName}</strong><br>
+          <span style="color:var(--text-muted); font-size:0.76rem;">${r.date} · 1RM est: ~${rm1} kg</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <strong style="color:var(--accent)">${r.kg} kg × ${r.reps}</strong>
+          <button class="del-mini" onclick="deleteRecord(${r.id})">✕</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
   const weightsHtml = state.weights.map(w => `
-    <div class="weight-item">
+    <div class="hist-item">
       <span>${w.date}</span>
-      <strong style="color:#fff">${w.val}</strong>
+      <strong>${w.val} kg</strong>
     </div>
   `).join('');
 
   container.innerHTML = `
-    <div class="guide-section">
-      <h3>⚖️ Registro de Peso (Meta: 82 → 79 kg)</h3>
-      <p>Pesate 2 veces por semana en ayunas para ver la tendencia real.</p>
-      <div class="weight-row">
-        <input id="weight-input" class="set-input" type="number" step="0.1" placeholder="Ej: 81.2">
-        <button class="t-btn" style="background:var(--accent); color:#0f172a; padding:0 16px;" onclick="addWeight()">Guardar</button>
+    <div class="section-card">
+      <h3>📊 Resumen de Progreso</h3>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <span class="kpi-val">${curWeight} kg</span>
+          <span class="kpi-lbl">Peso (${diffLabel})</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-val">${bestBanca ? bestBanca.kg + '×' + bestBanca.reps : '-'}</span>
+          <span class="kpi-lbl">PR Banca</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-val">${bestSent ? bestSent.kg + '×' + bestSent.reps : '-'}</span>
+          <span class="kpi-lbl">PR Sentadilla</span>
+        </div>
       </div>
-      <div class="weight-list">${weightsHtml}</div>
+      <p style="font-size:0.8rem; color:var(--text-muted);">
+        Press Militar PR: <strong style="color:#fff">${bestMilitar ? bestMilitar.kg + ' kg × ' + bestMilitar.reps + ' reps' : '-'}</strong> · Total marcas guardadas: <strong style="color:#fff">${state.records.length}</strong>
+      </p>
     </div>
 
-    <div class="guide-section">
-      <h3>🎯 ¿Qué significa RIR? (Reps In Reserve)</h3>
-      <p><strong>RIR 1:</strong> Frenás la serie cuando sentís que te quedaba <strong>1 sola repetición limpia</strong> antes de fallar (ej. 80 kg x 5 en banca).</p>
-      <p><strong>RIR 2:</strong> Frenás con <strong>2 repeticiones en el tanque</strong>. Estimula el músculo sin fritar el sistema nervioso a los 51 años.</p>
-      <p><strong>RIR 3:</strong> Esfuerzo moderado/fluido (te quedaban 3 reps). Ideal para días consecutivos (Día 3 y Día 4).</p>
+    <div class="section-card">
+      <h3>🏆 Historial de Marcas (KG × REPS)</h3>
+      <p>Cada vez que tocás "Guardar Mejor Marca de Hoy" dentro de un ejercicio, se suma acá.</p>
+      <div class="hist-list">${recordsHtml || '<p>Todavía no hay marcas registradas.</p>'}</div>
     </div>
 
-    <div class="guide-section">
-      <h3>🥗 Reglas Clave de Nutrición (Criterio Holway)</h3>
-      <ul class="tech-cue" style="color:#cbd5e1">
-        <li><strong>Proteína blindada (120–135 g/día):</strong> 5 claras + 2 yemas, pechuga de pollo y 1 scoop de whey en agua.</li>
-        <li><strong>Cortar calorías invisibles:</strong> Pesá el queso Por Salut (o pasá a untable 0%) y medí el aceite de cocción.</li>
-        <li><strong>Desinflamar abdomen bajo:</strong> Rotá el All-Bran por avena, banana o arroz blanco si sentís meteorismo/gases.</li>
-        <li><strong>Pasos diarios (NEAT):</strong> Apuntá a 8.500–9.000 pasos/día + 3–4 sesiones de cinta Zona 2 (115–125 BPM).</li>
-      </ul>
+    <div class="section-card">
+      <h3>⚖️ Control de Peso (Meta: 82 → 79 kg)</h3>
+      <div class="row-2">
+        <input id="weight-input" class="num-input" type="number" step="0.1" placeholder="Ej: 81.2">
+        <button class="t-btn" style="background:var(--accent); color:#0f172a;" onclick="addWeight()">Guardar Peso</button>
+      </div>
+      <div class="hist-list">${weightsHtml}</div>
+    </div>
+  `;
+}
+
+function renderManager(container) {
+  const routine = getActiveRoutine();
+  container.innerHTML = `
+    <div class="section-card">
+      <h3>📂 Rutina Activa</h3>
+      <p>Estás usando: <strong style="color:#fff">${routine.name}</strong></p>
+      <button class="t-btn" style="width:100%;" onclick="renameActiveRoutine()">✏️ Cambiar nombre de esta rutina</button>
     </div>
 
-    <div class="guide-section">
-      <h3>💾 Respaldo de Datos (Backup JSON)</h3>
-      <p>Exportá o restaurá tus pesos y registros cuando cambies de dispositivo.</p>
-      <div class="backup-row">
-        <button class="t-btn" onclick="exportBackup()">⬇ Exportar JSON</button>
-        <label class="t-btn" style="text-align:center; display:inline-block;">
-          ⬆ Importar JSON
+    <div class="section-card">
+      <h3>➕ Crear Otra Rutina</h3>
+      <p>Armá un nuevo bloque (ej. "Fuerza Banca 100kg" o "Definición Verano") manteniendo todo tu historial de marcas.</p>
+      <input id="new-routine-name" class="text-input" type="text" placeholder="Nombre de la nueva rutina...">
+      <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; color:#cbd5e1; margin-bottom:10px;">
+        <input id="clone-base" type="checkbox" checked> Copiar estructura de ejercicios actual como base
+      </label>
+      <button class="btn-save-mark" style="margin-top:0;" onclick="createNewRoutine()">Crear y Activar Rutina</button>
+    </div>
+
+    <div class="section-card">
+      <h3>🎯 Guía Rápida RIR</h3>
+      <p><strong>RIR 1:</strong> Frenás cuando te queda <strong>1 sola rep limpia</strong> antes del fallo.</p>
+      <p><strong>RIR 2:</strong> Frenás con <strong>2 reps en reserva</strong> (ideal mayoría de series).</p>
+      <p><strong>RIR 3–4:</strong> Esfuerzo fluido/descarga (quedan 3 o 4 reps en el tanque).</p>
+    </div>
+
+    <div class="section-card">
+      <h3>💾 Respaldo de Datos (JSON)</h3>
+      <div class="row-2">
+        <button class="t-btn" onclick="exportBackup()">⬇ Exportar</button>
+        <label class="t-btn" style="text-align:center;">
+          ⬆ Importar
           <input type="file" accept=".json" style="display:none" onchange="importBackup(event)">
         </label>
       </div>
@@ -1117,6 +1638,7 @@ function renderGuide(container) {
   `;
 }
 
+// Timer
 let timerInterval = null;
 let secondsLeft = 0;
 
@@ -1176,6 +1698,8 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+applyFontScale();
+renderRoutineSelector();
 render();
 </script>
 </body>
