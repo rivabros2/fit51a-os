@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fit51-os-v3';
+const CACHE_NAME = 'fit51-os-v4';
 const ASSETS = [
   './',
   './index.html',
