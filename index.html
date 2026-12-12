@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="theme-color" content="#0b0f17" />
-  <title>Estética 51 OS · v5</title>
+  <title>Estética 51 OS · v6</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -138,7 +138,7 @@
       color: #bae6fd;
       border-radius: 10px;
       padding: 7px 10px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-align: center;
       margin-bottom: 10px;
@@ -227,8 +227,12 @@
       border: 1.5px dashed var(--purple);
       background: linear-gradient(145deg, #151a2a, #1d182b);
     }
+    .ex-card.temp-edited-card {
+      border: 1.5px dashed var(--accent);
+    }
     .ex-card.temp-card.done-card,
-    .ex-card.temp-extra-card.done-card {
+    .ex-card.temp-extra-card.done-card,
+    .ex-card.temp-edited-card.done-card {
       border-style: solid;
       border-color: var(--green);
     }
@@ -251,6 +255,11 @@
       background: var(--purple-bg);
       border-color: rgba(168, 85, 247, 0.45);
       color: #e9d5ff;
+    }
+    .temp-banner.edit-banner {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
     }
     .moved-out-card {
       background: rgba(25, 34, 50, 0.55);
@@ -409,7 +418,7 @@
     }
     .ex-actions-left {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
     .btn-pr {
@@ -417,7 +426,7 @@
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: var(--accent);
       border-radius: 8px;
-      padding: 7px 10px;
+      padding: 7px 9px;
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
@@ -427,7 +436,17 @@
       border: 1px solid rgba(245, 158, 11, 0.4);
       color: #fcd34d;
       border-radius: 8px;
-      padding: 7px 10px;
+      padding: 7px 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-edit {
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      color: #e9d5ff;
+      border-radius: 8px;
+      padding: 7px 9px;
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
@@ -462,23 +481,61 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .move-picker {
+    .move-picker, .edit-panel {
       margin-top: 9px;
       background: #0b0f17;
       border: 1px solid rgba(245, 158, 11, 0.45);
       border-radius: 10px;
-      padding: 9px 10px;
+      padding: 10px;
+    }
+    .edit-panel {
+      border-color: rgba(168, 85, 247, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
     .move-picker-title {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: #fde68a;
       font-weight: 800;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
+    }
+    .edit-panel-title {
+      font-size: 0.82rem;
+      color: #e9d5ff;
+      font-weight: 800;
     }
     .move-picker-btns {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+    }
+    .edit-panel input, .edit-panel select {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    .edit-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .edit-grid-3 {
+      display: grid;
+      grid-template-columns: 72px 1fr 94px;
+      gap: 6px;
+    }
+    .edit-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 3px;
+      display: block;
     }
     .last-pr {
       font-size: 0.76rem;
@@ -764,7 +821,7 @@
 <body>
   <header>
     <div class="top-row">
-      <div class="brand">Estética 51 <span class="badge-v">v5</span></div>
+      <div class="brand">Estética 51 <span class="badge-v">v6</span></div>
       <div class="top-controls">
         <button class="icon-btn" id="fontBtn" title="Cambiar tamaño de letra">A (18)</button>
         <button class="icon-btn" id="wakeBtn" title="Mantener pantalla encendida">☀️</button>
@@ -801,7 +858,7 @@
 
   <script>
     const STORAGE_KEY = 'fit51_os_data_v1';
-    const DEFAULT_STATE = {"version": 5, "routines": [{"id": "estetica_v", "name": "Plan A · Estética & Efecto V (4d)", "days": [{"id": "d1", "title": "Día 1 · Pecho y Empuje", "subtitle": "Fuerza pesada + Fondos en paralelas", "type": "Fuerza", "tagClass": "tag-fuerza", "cardioTip": "25–30 min de cinta a inclinación 8–10 (~5 km/h) clavado en 115–125 BPM.", "exercises": [{"id": "press_banca", "name": "1. Press de Banca Plano (Barra)", "sets": 4, "reps": "5–6 reps", "rir": "Top RIR 1 · Resto RIR 2", "rest": "2:00 min", "restSec": 120, "defaultKg": 80, "defaultReps": 5, "why": "Señal mecánica pesada para conservar masa muscular durante el déficit.", "cues": ["1ra serie efectiva con carga alta frenando 1 rep antes del fallo (RIR 1); bajá 10% en las siguientes si hace falta.", "Exhalá al empujar la barra."]}, {"id": "press_inclinado_manc", "name": "2. Press Inclinado (Mancuernas 30°)", "sets": 3, "reps": "8–10 reps", "rir": "RIR 2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 9, "why": "Desarrolla pectoral superior (clavicular).", "cues": ["Banco a 30° (no 45°). Controlá la bajada en 2 segundos."]}, {"id": "press_militar", "name": "3. Press Militar (Barra/Mancuernas)", "sets": 3, "reps": "6–8 reps", "rir": "RIR 1–2", "rest": "2:00 min", "restSec": 120, "defaultKg": 50, "defaultReps": 8, "why": "Fuerza estructural en hombros.", "cues": ["Apretá glúteos y abdomen para no arquear la cintura."]}, {"id": "fondos_paralelas", "name": "4. Fondos en Paralelas (Estación Abs)", "sets": 3, "reps": "10–15 reps", "rir": "RIR 1–2", "rest": "75 seg", "restSec": 75, "defaultKg": 0, "defaultReps": 12, "why": "Trabajo potente de tríceps y pecho bajo con peso corporal (anotá 0 kg si es libre o lastre).", "cues": ["Torso erguido para enfocar tríceps; bajá controlado hasta 90° sin adelantar hombros."]}]}, {"id": "d2", "title": "Día 2 · Espalda, Piernas y Bíceps", "subtitle": "Fuerza base · Ideal pre-Funcional", "type": "Fuerza", "tagClass": "tag-fuerza", "cardioTip": "Si la lumbar quedó cargada por sentadillas/peso muerto, bajá inclinación a 6 para sostener 120 BPM.", "exercises": [{"id": "sentadillas", "name": "1. Sentadillas con Barra", "sets": 4, "reps": "8–10 reps", "rir": "Top RIR 1–2 · Resto RIR 2–3", "rest": "2:00 min", "restSec": 120, "defaultKg": 80, "defaultReps": 9, "why": "Estímulo muscular y metabólico global.", "cues": ["1 serie principal pesada a RIR 1–2; el resto fluido a RIR 2–3."]}, {"id": "dominadas_jalon", "name": "2. Dominadas o Jalón al Pecho (Ancho)", "sets": 4, "reps": "8–10 reps", "rir": "RIR 1–2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 9, "why": "Abre el dorsal ancho para achicar visualmente la cintura.", "cues": ["Llevá los codos hacia los bolsillos; no tires con los bíceps."]}, {"id": "peso_muerto_rumano", "name": "3. Peso Muerto Rumano (Femoral)", "sets": 4, "reps": "8–10 reps", "rir": "RIR 2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 10, "why": "Equilibra femorales y glúteos frente al cuádriceps.", "cues": ["Cadera hacia atrás con rodillas semibloqueadas hasta estirar isquios."]}, {"id": "remo_pecho", "name": "4. Remo con Apoyo en Pecho", "sets": 3, "reps": "8–10 reps", "rir": "RIR 2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 10, "why": "Densidad de espalda media sin fatigar la zona lumbar.", "cues": ["Juntá escápulas atrás en cada repetición."]}, {"id": "curl_biceps", "name": "5. Curl de Bíceps (Barra W)", "sets": 3, "reps": "10–12 reps", "rir": "RIR 2", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 10, "why": "Trabajo directo de bíceps con agarre cómodo para muñecas.", "cues": ["Sin balanceo lumbar; bajada controlada en 2 segundos."]}]}, {"id": "d3", "title": "Día 3 · Pecho, Hombro Lat. y Core", "subtitle": "Estética y amplitud sin fatiga neural", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25–30 min de cinta Zona 2 (115–125 BPM).", "exercises": [{"id": "press_inclinado_maq", "name": "1. Press Inclinado (Máquina/Multipower)", "sets": 3, "reps": "8–10 reps", "rir": "RIR 2–3", "rest": "90 seg", "restSec": 90, "defaultKg": 25, "defaultReps": 10, "why": "Frecuencia 2 de pectoral con estabilidad guiada.", "cues": ["Guardá 2–3 repeticiones en reserva."]}, {"id": "aperturas_polea", "name": "2. Aperturas en Polea / Contractora", "sets": 3, "reps": "12–15 reps", "rir": "RIR 2", "rest": "60 seg", "restSec": 60, "defaultKg": 20, "defaultReps": 12, "why": "Tensión constante para corte pectoral.", "cues": ["Codos semiflexionados fijos durante todo el recorrido."]}, {"id": "vuelos_laterales", "name": "3. Vuelos Laterales (Mancuernas)", "sets": 4, "reps": "12–15 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 14, "why": "Ensancha hombro lateral fresco para potenciar el efecto V.", "cues": ["Subí codos hacia los costados sin envión ni encoger trapecios."]}, {"id": "triceps_soga", "name": "4. Extensión de Tríceps en Polea / Soga", "sets": 3, "reps": "12–15 reps", "rir": "RIR 2", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 12, "why": "Frecuencia 2 de tríceps sin estrés en codos.", "cues": ["Abrí la soga abajo bloqueando codos pegados al torso."]}, {"id": "plancha_core", "name": "5. Plancha Abdominal RKC / Rueda", "sets": 3, "reps": "35–45 seg", "rir": "Firme", "rest": "60 seg", "restSec": 60, "defaultKg": 0, "defaultReps": 40, "why": "Aplana abdomen bajo sin ensanchar cintura (en Reps anotá segundos).", "cues": ["Apretá glúteos y abdomen fuerte exhalando despacio."]}]}, {"id": "d4", "title": "Día 4 · Espalda, Piernas y Brazos", "subtitle": "Bombeo estético sin carga axial", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "20–25 min de cinta suave a 115–120 BPM.", "exercises": [{"id": "jalon_neutro", "name": "1. Jalón al Pecho Agarre Neutro", "sets": 4, "reps": "10–12 reps", "rir": "RIR 2", "rest": "75 seg", "restSec": 75, "defaultKg": 70, "defaultReps": 12, "why": "Enfoca inserción baja del dorsal.", "cues": ["Sacá pecho hacia el triángulo al bajar."]}, {"id": "prensa_45", "name": "2. Prensa 45° o Sentadilla Búlgara", "sets": 3, "reps": "10–12 reps", "rir": "RIR 2–3", "rest": "90 seg", "restSec": 90, "defaultKg": 120, "defaultReps": 12, "why": "Carga fuerte de piernas cuidando la columna.", "cues": ["No despegues la cola del respaldo abajo."]}, {"id": "camilla_isquios", "name": "3. Camilla de Isquios (Leg Curl)", "sets": 3, "reps": "12–15 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "defaultKg": 50, "defaultReps": 12, "why": "Aislamiento de femorales.", "cues": ["Cadera pegada al banco al flexionar."]}, {"id": "sillon_cuadriceps", "name": "4. Sillón de Cuádriceps", "sets": 3, "reps": "12–15 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "defaultKg": 75, "defaultReps": 12, "why": "Detalle y corte muscular del muslo.", "cues": ["Pausa de 1 seg arriba apretando el cuádriceps."]}, {"id": "remo_polea_baja", "name": "5. Remo en Polea Baja", "sets": 3, "reps": "10–12 reps", "rir": "RIR 2", "rest": "75 seg", "restSec": 75, "defaultKg": 60, "defaultReps": 12, "why": "Densidad dorsal en Frecuencia 2.", "cues": ["Espalda neutra sin balancearse."]}, {"id": "gemelos_biceps_ss", "name": "6. Superserie: Gemelos + Bíceps Barra W", "sets": 3, "reps": "15 + 12 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "isSuperset": true, "subLabels": ["Gemelos", "Bíceps W"], "defaultKg": 15, "defaultReps": 15, "why": "Remate estético de pantorrillas y brazos con registros separados.", "cues": ["Pausa de 1 seg abajo en gemelos; pasá directo a curl Barra W sin balanceo."]}]}]}, {"id": "deload_rir3", "name": "Plan B · Semana Descarga (RIR 3-4)", "days": [{"id": "d1", "title": "Día 1 · Empujes Suaves (Deload)", "subtitle": "Semana 5 de descarga articular · 60% volumen", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata suave en Zona 2 (115 BPM).", "exercises": [{"id": "press_banca", "name": "1. Press de Banca Plano (Barra)", "sets": 3, "reps": "6 reps", "rir": "RIR 3–4 (Fluido)", "rest": "90 seg", "restSec": 90, "defaultKg": 70, "defaultReps": 6, "why": "Mantiene patrón neuromuscular dejando descansar tendones.", "cues": ["Mové el peso rápido y controlado, lejos del fallo."]}, {"id": "press_militar", "name": "2. Press Militar (Mancuernas)", "sets": 2, "reps": "8 reps", "rir": "RIR 3–4", "rest": "90 seg", "restSec": 90, "defaultKg": 40, "defaultReps": 8, "why": "Descarga de hombros.", "cues": ["Técnica estricta sin fatiga."]}, {"id": "fondos_paralelas", "name": "3. Fondos en Paralelas (Suave)", "sets": 2, "reps": "10 reps", "rir": "RIR 3–4", "rest": "60 seg", "restSec": 60, "defaultKg": 0, "defaultReps": 10, "why": "Bombeo articular suave.", "cues": ["Controlado, lejos del fallo."]}]}, {"id": "d2", "title": "Día 2 · Tracción y Piernas (Deload)", "subtitle": "Recuperación de SNC y zona lumbar", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata suave en Zona 2 (115 BPM).", "exercises": [{"id": "sentadillas", "name": "1. Sentadillas con Barra", "sets": 3, "reps": "8 reps", "rir": "RIR 3–4", "rest": "90 seg", "restSec": 90, "defaultKg": 65, "defaultReps": 8, "why": "Lubrica cadera y rodillas sin estrés.", "cues": ["Frená cuando todavía te sobran 3 o 4 reps."]}, {"id": "dominadas_jalon", "name": "2. Jalón al Pecho", "sets": 3, "reps": "10 reps", "rir": "RIR 3", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 10, "why": "Tracción suave.", "cues": ["Estiramiento completo arriba."]}]}, {"id": "d3", "title": "Día 3 · Torso, Hombro y Core (Deload)", "subtitle": "Movilidad y control", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata en Zona 2.", "exercises": [{"id": "press_inclinado_maq", "name": "1. Press Inclinado Máquina", "sets": 2, "reps": "10 reps", "rir": "RIR 3–4", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 10, "why": "Estímulo liviano.", "cues": ["Fluido."]}, {"id": "vuelos_laterales", "name": "2. Vuelos Laterales", "sets": 3, "reps": "12 reps", "rir": "RIR 3", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 12, "why": "Irrigación lateral sin fatiga.", "cues": ["Fluido."]}, {"id": "plancha_core", "name": "3. Plancha Abdominal", "sets": 2, "reps": "35 seg", "rir": "Firme", "rest": "60 seg", "restSec": 60, "defaultKg": 0, "defaultReps": 35, "why": "Activación core.", "cues": ["Respiración controlada."]}]}, {"id": "d4", "title": "Día 4 · Full Body Liviano (Deload)", "subtitle": "Cierre de semana de descarga", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata en Zona 2.", "exercises": [{"id": "prensa_45", "name": "1. Prensa 45°", "sets": 2, "reps": "12 reps", "rir": "RIR 3–4", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 12, "why": "Bombeo sin carga axial.", "cues": ["Fluido."]}, {"id": "remo_polea_baja", "name": "2. Remo en Polea Baja", "sets": 2, "reps": "12 reps", "rir": "RIR 3", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 12, "why": "Postura y densidad liviana.", "cues": ["Controlado."]}]}]}], "activeRoutineId": "estetica_v", "checks": {}, "inputs": {"estetica_v_d3_e0_s0": {"kg": "25", "reps": "11"}, "estetica_v_d3_e0_s1": {"kg": "25", "reps": "11"}, "estetica_v_d3_e0_s2": {"kg": "25", "reps": "10"}, "estetica_v_d3_e1_s0": {"kg": "20", "reps": "12"}, "estetica_v_d3_e1_s1": {"kg": "20", "reps": "12"}, "estetica_v_d3_e1_s2": {"kg": "20", "reps": "12"}, "estetica_v_d4_e0_s0": {"kg": "70", "reps": "11"}, "estetica_v_d4_e0_s1": {"kg": "70", "reps": "10"}, "estetica_v_d4_e0_s2": {"kg": "70", "reps": "10"}, "estetica_v_d4_e0_s3": {"kg": "65", "reps": "10"}, "estetica_v_d4_e1_s0": {"kg": "120", "reps": "12"}, "estetica_v_d4_e1_s1": {"kg": "120", "reps": "12"}, "estetica_v_d4_e1_s2": {"kg": "120", "reps": "12"}, "estetica_v_d4_e2_s0": {"kg": "45", "reps": "12"}, "estetica_v_d4_e2_s1": {"kg": "50", "reps": "12"}, "estetica_v_d4_e2_s2": {"kg": "50", "reps": "12"}, "estetica_v_d4_e3_s0": {"kg": "75", "reps": "11"}, "estetica_v_d4_e3_s1": {"kg": "75", "reps": "10"}, "estetica_v_d4_e3_s2": {"kg": "75", "reps": "9"}, "estetica_v_d4_e4_s0": {"kg": "55", "reps": "12"}, "estetica_v_d4_e4_s1": {"kg": "55", "reps": "12"}, "estetica_v_d4_e4_s2": {"kg": "60", "reps": "10"}, "estetica_v_d4_e5_s0": {"kg": "15", "reps": "12", "kg2": "", "reps2": "12"}, "estetica_v_d4_e5_s1": {"kg": "15", "reps": "11", "kg2": "", "reps2": "12"}, "estetica_v_d4_e5_s2": {"kg": "15", "reps": "10", "kg2": "", "reps2": "12"}}, "tempMoves": [], "tempExtras": [], "extraActivity": [], "records": [{"id": 1796485825113, "date": "5/12", "exId": "gemelos_biceps_ss", "exName": "Superserie: Gemelos + Bíceps Barra W", "kg": 15, "reps": 12}, {"id": 1796485137006, "date": "5/12", "exId": "remo_polea_baja", "exName": "Remo en Polea Baja", "kg": 60, "reps": 10}, {"id": 1796484408008, "date": "5/12", "exId": "sillon_cuadriceps", "exName": "Sillón de Cuádriceps", "kg": 75, "reps": 11}, {"id": 1796483955500, "date": "5/12", "exId": "camilla_isquios", "exName": "Camilla de Isquios (Leg Curl)", "kg": 50, "reps": 12}, {"id": 1796483400534, "date": "5/12", "exId": "prensa_45", "exName": "Prensa 45° o Sentadilla Búlgara", "kg": 120, "reps": 12}, {"id": 1796482995205, "date": "5/12", "exId": "jalon_neutro", "exName": "Jalón al Pecho Agarre Neutro", "kg": 70, "reps": 11}, {"id": 1796257165980, "date": "2/12", "exId": "face_pulls", "exName": "Face Pulls o Pájaros (Posterior)", "kg": 45, "reps": 15}, {"id": 1796257147566, "date": "2/12", "exId": "vuelos_polea", "exName": "Vuelos Laterales en Polea Baja", "kg": 12, "reps": 14}, {"id": 1796257116640, "date": "2/12", "exId": "aperturas_polea", "exName": "Aperturas en Polea / Contractora", "kg": 20, "reps": 12}, {"id": 1796257053705, "date": "2/12", "exId": "press_inclinado_maq", "exName": "Press Inclinado (Máquina/Multipower)", "kg": 25, "reps": 11}, {"id": 1, "date": "Inicio", "exId": "press_banca", "exName": "Press de Banca Plano (Barra)", "kg": 80, "reps": 5}, {"id": 2, "date": "Inicio", "exId": "press_militar", "exName": "Press Militar (Barra/Mancuernas)", "kg": 50, "reps": 8}, {"id": 3, "date": "Inicio", "exId": "sentadillas", "exName": "Sentadillas con Barra", "kg": 80, "reps": 10}], "weights": [{"date": "4/12", "val": 82.2}, {"date": "Inicio", "val": 82.0}], "fontScale": 0};
+    const DEFAULT_STATE = {"version": 6, "routines": [{"id": "estetica_v", "name": "Plan A · Estética & Efecto V (4d)", "days": [{"id": "d1", "title": "Día 1 · Pecho y Empuje", "subtitle": "Fuerza pesada + Fondos en paralelas", "type": "Fuerza", "tagClass": "tag-fuerza", "cardioTip": "25–30 min de cinta a inclinación 8–10 (~5 km/h) clavado en 115–125 BPM.", "exercises": [{"id": "press_banca", "name": "1. Press de Banca Plano (Barra)", "sets": 4, "reps": "5–6 reps", "rir": "Top RIR 1 · Resto RIR 2", "rest": "2:00 min", "restSec": 120, "defaultKg": 80, "defaultReps": 5, "why": "Señal mecánica pesada para conservar masa muscular durante el déficit.", "cues": ["1ra serie efectiva con carga alta frenando 1 rep antes del fallo (RIR 1); bajá 10% en las siguientes si hace falta.", "Exhalá al empujar la barra."]}, {"id": "press_inclinado_manc", "name": "2. Press Inclinado (Mancuernas 30°)", "sets": 3, "reps": "8–10 reps", "rir": "RIR 2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 9, "why": "Desarrolla pectoral superior (clavicular).", "cues": ["Banco a 30° (no 45°). Controlá la bajada en 2 segundos."]}, {"id": "press_militar", "name": "3. Press Militar (Barra/Mancuernas)", "sets": 3, "reps": "6–8 reps", "rir": "RIR 1–2", "rest": "2:00 min", "restSec": 120, "defaultKg": 50, "defaultReps": 8, "why": "Fuerza estructural en hombros.", "cues": ["Apretá glúteos y abdomen para no arquear la cintura."]}, {"id": "fondos_paralelas", "name": "4. Fondos en Paralelas (Estación Abs)", "sets": 3, "reps": "10–15 reps", "rir": "RIR 1–2", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 12, "why": "Trabajo potente de tríceps y pecho bajo con peso corporal (podés dejar KG vacío y anotar solo REPS, o sumar lastre).", "cues": ["Torso erguido para enfocar tríceps; bajá controlado hasta 90° sin adelantar hombros."]}]}, {"id": "d2", "title": "Día 2 · Espalda, Piernas y Bíceps", "subtitle": "Fuerza base · Ideal pre-Funcional", "type": "Fuerza", "tagClass": "tag-fuerza", "cardioTip": "Si la lumbar quedó cargada por sentadillas/peso muerto, bajá inclinación a 6 para sostener 120 BPM.", "exercises": [{"id": "sentadillas", "name": "1. Sentadillas con Barra", "sets": 4, "reps": "8–10 reps", "rir": "Top RIR 1–2 · Resto RIR 2–3", "rest": "2:00 min", "restSec": 120, "defaultKg": 80, "defaultReps": 9, "why": "Estímulo muscular y metabólico global.", "cues": ["1 serie principal pesada a RIR 1–2; el resto fluido a RIR 2–3."]}, {"id": "dominadas_jalon", "name": "2. Dominadas o Jalón al Pecho (Ancho)", "sets": 4, "reps": "8–10 reps", "rir": "RIR 1–2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 9, "why": "Abre el dorsal ancho para achicar visualmente la cintura.", "cues": ["Llevá los codos hacia los bolsillos; no tires con los bíceps."]}, {"id": "peso_muerto_rumano", "name": "3. Peso Muerto Rumano (Femoral)", "sets": 4, "reps": "8–10 reps", "rir": "RIR 2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 10, "why": "Equilibra femorales y glúteos frente al cuádriceps.", "cues": ["Cadera hacia atrás con rodillas semibloqueadas hasta estirar isquios."]}, {"id": "remo_pecho", "name": "4. Remo con Apoyo en Pecho", "sets": 3, "reps": "8–10 reps", "rir": "RIR 2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 10, "why": "Densidad de espalda media sin fatigar la zona lumbar.", "cues": ["Juntá escápulas atrás en cada repetición."]}, {"id": "curl_biceps", "name": "5. Curl de Bíceps (Barra W)", "sets": 3, "reps": "10–12 reps", "rir": "RIR 2", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 10, "why": "Trabajo directo de bíceps con agarre cómodo para muñecas.", "cues": ["Sin balanceo lumbar; bajada controlada en 2 segundos."]}]}, {"id": "d3", "title": "Día 3 · Pecho, Hombro Lat. y Core", "subtitle": "Estética y amplitud sin fatiga neural", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25–30 min de cinta Zona 2 (115–125 BPM).", "exercises": [{"id": "press_inclinado_maq", "name": "1. Press Inclinado (Máquina/Multipower)", "sets": 3, "reps": "8–10 reps", "rir": "RIR 2–3", "rest": "90 seg", "restSec": 90, "defaultKg": 25, "defaultReps": 10, "why": "Frecuencia 2 de pectoral con estabilidad guiada.", "cues": ["Guardá 2–3 repeticiones en reserva."]}, {"id": "aperturas_polea", "name": "2. Aperturas en Polea / Contractora", "sets": 3, "reps": "12–15 reps", "rir": "RIR 2", "rest": "60 seg", "restSec": 60, "defaultKg": 20, "defaultReps": 12, "why": "Tensión constante para corte pectoral.", "cues": ["Codos semiflexionados fijos durante todo el recorrido."]}, {"id": "vuelos_laterales", "name": "3. Vuelos Laterales (Mancuernas)", "sets": 4, "reps": "12–15 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 14, "why": "Ensancha hombro lateral fresco para potenciar el efecto V.", "cues": ["Subí codos hacia los costados sin envión ni encoger trapecios."]}, {"id": "triceps_soga", "name": "4. Extensión de Tríceps en Polea / Soga", "sets": 3, "reps": "12–15 reps", "rir": "RIR 2", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 12, "why": "Frecuencia 2 de tríceps sin estrés en codos.", "cues": ["Abrí la soga abajo bloqueando codos pegados al torso."]}, {"id": "plancha_core", "name": "5. Plancha Abdominal RKC / Rueda", "sets": 3, "reps": "35–45 seg", "rir": "Firme", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 40, "why": "Aplana abdomen bajo sin ensanchar cintura (dejá KG vacío y en REPS anotá segundos).", "cues": ["Apretá glúteos y abdomen fuerte exhalando despacio."]}]}, {"id": "d4", "title": "Día 4 · Espalda, Piernas y Brazos", "subtitle": "Bombeo estético sin carga axial", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "20–25 min de cinta suave a 115–120 BPM.", "exercises": [{"id": "jalon_neutro", "name": "1. Jalón al Pecho Agarre Neutro", "sets": 4, "reps": "10–12 reps", "rir": "RIR 2", "rest": "75 seg", "restSec": 75, "defaultKg": 70, "defaultReps": 12, "why": "Enfoca inserción baja del dorsal.", "cues": ["Sacá pecho hacia el triángulo al bajar."]}, {"id": "prensa_45", "name": "2. Prensa 45° o Sentadilla Búlgara", "sets": 3, "reps": "10–12 reps", "rir": "RIR 2–3", "rest": "90 seg", "restSec": 90, "defaultKg": 120, "defaultReps": 12, "why": "Carga fuerte de piernas cuidando la columna.", "cues": ["No despegues la cola del respaldo abajo."]}, {"id": "camilla_isquios", "name": "3. Camilla de Isquios (Leg Curl)", "sets": 3, "reps": "12–15 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "defaultKg": 50, "defaultReps": 12, "why": "Aislamiento de femorales.", "cues": ["Cadera pegada al banco al flexionar."]}, {"id": "sillon_cuadriceps", "name": "4. Sillón de Cuádriceps", "sets": 3, "reps": "12–15 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "defaultKg": 75, "defaultReps": 12, "why": "Detalle y corte muscular del muslo.", "cues": ["Pausa de 1 seg arriba apretando el cuádriceps."]}, {"id": "remo_polea_baja", "name": "5. Remo en Polea Baja", "sets": 3, "reps": "10–12 reps", "rir": "RIR 2", "rest": "75 seg", "restSec": 75, "defaultKg": 60, "defaultReps": 12, "why": "Densidad dorsal en Frecuencia 2.", "cues": ["Espalda neutra sin balancearse."]}, {"id": "gemelos_biceps_ss", "name": "6. Superserie: Gemelos + Bíceps Barra W", "sets": 3, "reps": "15 + 12 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "isSuperset": true, "subLabels": ["Gemelos", "Bíceps W"], "defaultKg": 15, "defaultReps": 15, "why": "Remate estético de pantorrillas y brazos con registros separados.", "cues": ["Pausa de 1 seg abajo en gemelos; pasá directo a curl Barra W sin balanceo."]}]}]}, {"id": "deload_rir3", "name": "Plan B · Semana Descarga (RIR 3-4)", "days": [{"id": "d1", "title": "Día 1 · Empujes Suaves (Deload)", "subtitle": "Semana 5 de descarga articular · 60% volumen", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata suave en Zona 2 (115 BPM).", "exercises": [{"id": "press_banca", "name": "1. Press de Banca Plano (Barra)", "sets": 3, "reps": "6 reps", "rir": "RIR 3–4 (Fluido)", "rest": "90 seg", "restSec": 90, "defaultKg": 70, "defaultReps": 6, "why": "Mantiene patrón neuromuscular dejando descansar tendones.", "cues": ["Mové el peso rápido y controlado, lejos del fallo."]}, {"id": "press_militar", "name": "2. Press Militar (Mancuernas)", "sets": 2, "reps": "8 reps", "rir": "RIR 3–4", "rest": "90 seg", "restSec": 90, "defaultKg": 40, "defaultReps": 8, "why": "Descarga de hombros.", "cues": ["Técnica estricta sin fatiga."]}, {"id": "fondos_paralelas", "name": "3. Fondos en Paralelas (Suave)", "sets": 2, "reps": "10 reps", "rir": "RIR 3–4", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 10, "why": "Bombeo articular suave (solo reps).", "cues": ["Controlado, lejos del fallo."]}]}, {"id": "d2", "title": "Día 2 · Tracción y Piernas (Deload)", "subtitle": "Recuperación de SNC y zona lumbar", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata suave en Zona 2 (115 BPM).", "exercises": [{"id": "sentadillas", "name": "1. Sentadillas con Barra", "sets": 3, "reps": "8 reps", "rir": "RIR 3–4", "rest": "90 seg", "restSec": 90, "defaultKg": 65, "defaultReps": 8, "why": "Lubrica cadera y rodillas sin estrés.", "cues": ["Frená cuando todavía te sobran 3 o 4 reps."]}, {"id": "dominadas_jalon", "name": "2. Jalón al Pecho", "sets": 3, "reps": "10 reps", "rir": "RIR 3", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 10, "why": "Tracción suave.", "cues": ["Estiramiento completo arriba."]}]}, {"id": "d3", "title": "Día 3 · Torso, Hombro y Core (Deload)", "subtitle": "Movilidad y control", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata en Zona 2.", "exercises": [{"id": "press_inclinado_maq", "name": "1. Press Inclinado Máquina", "sets": 2, "reps": "10 reps", "rir": "RIR 3–4", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 10, "why": "Estímulo liviano.", "cues": ["Fluido."]}, {"id": "vuelos_laterales", "name": "2. Vuelos Laterales", "sets": 3, "reps": "12 reps", "rir": "RIR 3", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 12, "why": "Irrigación lateral sin fatiga.", "cues": ["Fluido."]}, {"id": "plancha_core", "name": "3. Plancha Abdominal", "sets": 2, "reps": "35 seg", "rir": "Firme", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 35, "why": "Activación core.", "cues": ["Respiración controlada."]}]}, {"id": "d4", "title": "Día 4 · Full Body Liviano (Deload)", "subtitle": "Cierre de semana de descarga", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata en Zona 2.", "exercises": [{"id": "prensa_45", "name": "1. Prensa 45°", "sets": 2, "reps": "12 reps", "rir": "RIR 3–4", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 12, "why": "Bombeo sin carga axial.", "cues": ["Fluido."]}, {"id": "remo_polea_baja", "name": "2. Remo en Polea Baja", "sets": 2, "reps": "12 reps", "rir": "RIR 3", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 12, "why": "Postura y densidad liviana.", "cues": ["Controlado."]}]}]}], "activeRoutineId": "estetica_v", "checks": {}, "inputs": {"estetica_v_d3_e0_s0": {"kg": "25", "reps": "11"}, "estetica_v_d3_e0_s1": {"kg": "25", "reps": "11"}, "estetica_v_d3_e0_s2": {"kg": "25", "reps": "10"}, "estetica_v_d3_e1_s0": {"kg": "20", "reps": "12"}, "estetica_v_d3_e1_s1": {"kg": "20", "reps": "12"}, "estetica_v_d3_e1_s2": {"kg": "20", "reps": "12"}, "estetica_v_d4_e0_s0": {"kg": "70", "reps": "11"}, "estetica_v_d4_e0_s1": {"kg": "70", "reps": "10"}, "estetica_v_d4_e0_s2": {"kg": "70", "reps": "10"}, "estetica_v_d4_e0_s3": {"kg": "65", "reps": "10"}, "estetica_v_d4_e1_s0": {"kg": "120", "reps": "12"}, "estetica_v_d4_e1_s1": {"kg": "120", "reps": "12"}, "estetica_v_d4_e1_s2": {"kg": "120", "reps": "12"}, "estetica_v_d4_e2_s0": {"kg": "45", "reps": "12"}, "estetica_v_d4_e2_s1": {"kg": "50", "reps": "12"}, "estetica_v_d4_e2_s2": {"kg": "50", "reps": "12"}, "estetica_v_d4_e3_s0": {"kg": "75", "reps": "11"}, "estetica_v_d4_e3_s1": {"kg": "75", "reps": "10"}, "estetica_v_d4_e3_s2": {"kg": "75", "reps": "9"}, "estetica_v_d4_e4_s0": {"kg": "55", "reps": "12"}, "estetica_v_d4_e4_s1": {"kg": "55", "reps": "12"}, "estetica_v_d4_e4_s2": {"kg": "60", "reps": "10"}, "estetica_v_d4_e5_s0": {"kg": "15", "reps": "12", "kg2": "", "reps2": "12"}, "estetica_v_d4_e5_s1": {"kg": "15", "reps": "11", "kg2": "", "reps2": "12"}, "estetica_v_d4_e5_s2": {"kg": "15", "reps": "10", "kg2": "", "reps2": "12"}}, "tempMoves": [], "tempExtras": [], "tempEdits": {}, "extraActivity": [], "records": [{"id": 1796485825113, "date": "5/12", "exId": "gemelos_biceps_ss", "exName": "Superserie: Gemelos + Bíceps Barra W", "kg": 15, "reps": 12}, {"id": 1796485137006, "date": "5/12", "exId": "remo_polea_baja", "exName": "Remo en Polea Baja", "kg": 60, "reps": 10}, {"id": 1796484408008, "date": "5/12", "exId": "sillon_cuadriceps", "exName": "Sillón de Cuádriceps", "kg": 75, "reps": 11}, {"id": 1796483955500, "date": "5/12", "exId": "camilla_isquios", "exName": "Camilla de Isquios (Leg Curl)", "kg": 50, "reps": 12}, {"id": 1796483400534, "date": "5/12", "exId": "prensa_45", "exName": "Prensa 45° o Sentadilla Búlgara", "kg": 120, "reps": 12}, {"id": 1796482995205, "date": "5/12", "exId": "jalon_neutro", "exName": "Jalón al Pecho Agarre Neutro", "kg": 70, "reps": 11}, {"id": 1796257165980, "date": "2/12", "exId": "face_pulls", "exName": "Face Pulls o Pájaros (Posterior)", "kg": 45, "reps": 15}, {"id": 1796257147566, "date": "2/12", "exId": "vuelos_polea", "exName": "Vuelos Laterales en Polea Baja", "kg": 12, "reps": 14}, {"id": 1796257116640, "date": "2/12", "exId": "aperturas_polea", "exName": "Aperturas en Polea / Contractora", "kg": 20, "reps": 12}, {"id": 1796257053705, "date": "2/12", "exId": "press_inclinado_maq", "exName": "Press Inclinado (Máquina/Multipower)", "kg": 25, "reps": 11}, {"id": 1, "date": "Inicio", "exId": "press_banca", "exName": "Press de Banca Plano (Barra)", "kg": 80, "reps": 5}, {"id": 2, "date": "Inicio", "exId": "press_militar", "exName": "Press Militar (Barra/Mancuernas)", "kg": 50, "reps": 8}, {"id": 3, "date": "Inicio", "exId": "sentadillas", "exName": "Sentadillas con Barra", "kg": 80, "reps": 10}], "weights": [{"date": "4/12", "val": 82.2}, {"date": "Inicio", "val": 82.0}], "fontScale": 0};
     const FONT_SIZES = ['18px', '20px', '22px'];
     const FONT_LABELS = ['A (18)', 'A+ (20)', 'A++ (22)'];
     const DAY_SHORT = { d1: 'Día 1', d2: 'Día 2', d3: 'Día 3', d4: 'Día 4' };
@@ -810,6 +867,7 @@
     let currentTab = 'd1';
     let selectedStatsExId = 'all';
     let openMovePickerKey = null;
+    let openEditKey = null;
     let quickAddOpenForDay = null;
     let timerSeconds = 90;
     let timerInterval = null;
@@ -820,17 +878,22 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
-        if (!parsed.version || parsed.version < 5) {
-          parsed.routines = DEFAULT_STATE.routines;
-          parsed.version = 5;
+        if (!parsed.version || parsed.version < 6) {
+          // Preserve user routines if already on v5, otherwise upgrade routines cleanly
+          if (!parsed.version || parsed.version < 5) {
+            parsed.routines = DEFAULT_STATE.routines;
+          }
+          parsed.version = 6;
           if (!parsed.extraActivity) parsed.extraActivity = [];
           if (!parsed.tempMoves) parsed.tempMoves = [];
           if (!parsed.tempExtras) parsed.tempExtras = [];
+          if (!parsed.tempEdits) parsed.tempEdits = {};
           saveStateObj(parsed);
         }
         if (!parsed.extraActivity) parsed.extraActivity = [];
         if (!parsed.tempMoves) parsed.tempMoves = [];
         if (!parsed.tempExtras) parsed.tempExtras = [];
+        if (!parsed.tempEdits) parsed.tempEdits = {};
         if (!parsed.inputs) parsed.inputs = {};
         if (!parsed.checks) parsed.checks = {};
         if (typeof parsed.fontScale !== 'number') parsed.fontScale = 0;
@@ -846,6 +909,10 @@
 
     function saveState() {
       saveStateObj(state);
+    }
+
+    function escAttr(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function applyFontScale() {
@@ -865,6 +932,7 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       currentTab = 'manage';
       openMovePickerKey = null;
+      openEditKey = null;
       quickAddOpenForDay = null;
       render();
     });
@@ -873,7 +941,7 @@
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2400);
+      setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function todayStr() {
@@ -887,6 +955,15 @@
       if (isNaN(k) || k <= 0) return 0;
       if (!r || r <= 1) return Math.round(k * 10) / 10;
       return Math.round(k * (1 + r / 30) * 10) / 10;
+    }
+
+    function formatRecordLabel(rec) {
+      if (!rec) return '';
+      const k = parseFloat(rec.kg);
+      if (!k || isNaN(k) || k <= 0) {
+        return `${rec.reps} reps (PC)`;
+      }
+      return `${rec.kg}kg × ${rec.reps}`;
     }
 
     document.getElementById('wakeBtn').addEventListener('click', async () => {
@@ -951,6 +1028,7 @@
       sel.onchange = (e) => {
         state.activeRoutineId = e.target.value;
         openMovePickerKey = null;
+        openEditKey = null;
         quickAddOpenForDay = null;
         saveState();
         render();
@@ -963,8 +1041,9 @@
         const t = btn.dataset.tab;
         if (DAY_SHORT[t]) {
           const hasIncoming = state.tempMoves.some(m => m.routineId === r.id && m.toDayId === t)
-            || state.tempExtras.some(e => e.routineId === r.id && e.dayId === t);
-          btn.innerHTML = `${DAY_SHORT[t]}${hasIncoming ? '<span class="tab-dot" title="Ejercicio temporal en este día"></span>' : ''}`;
+            || state.tempExtras.some(e => e.routineId === r.id && e.dayId === t)
+            || Object.keys(state.tempEdits || {}).some(k => k.startsWith(`${r.id}_${t}_`));
+          btn.innerHTML = `${DAY_SHORT[t]}${hasIncoming ? '<span class="tab-dot" title="Cambio temporal activo en este día"></span>' : ''}`;
         }
       });
     }
@@ -975,6 +1054,7 @@
         btn.classList.add('active');
         currentTab = btn.dataset.tab;
         openMovePickerKey = null;
+        openEditKey = null;
         quickAddOpenForDay = null;
         render();
       });
@@ -986,6 +1066,17 @@
 
     function setKey(rId, dId, eIdx, sIdx) {
       return `${rId}_${dId}_e${eIdx}_s${sIdx}`;
+    }
+
+    function editKey(rId, dId, eIdx) {
+      return `${rId}_${dId}_${eIdx}`;
+    }
+
+    function getEffectiveExercise(rId, dId, eIdx, baseEx) {
+      const k = editKey(rId, dId, eIdx);
+      const ov = state.tempEdits && state.tempEdits[k];
+      if (!ov) return { ex: baseEx, isTempEdited: false };
+      return { ex: { ...baseEx, ...ov }, isTempEdited: true };
     }
 
     function tempCheckKey(moveId, sIdx) {
@@ -1023,7 +1114,7 @@
         }
         if ((state.inputs[inputKey].kg === undefined || state.inputs[inputKey].kg === '') && (prev.kg !== undefined && prev.kg !== '')) {
           state.inputs[inputKey].kg = prev.kg;
-        } else if ((state.inputs[inputKey].kg === undefined || state.inputs[inputKey].kg === '') && defaultKg !== '') {
+        } else if ((state.inputs[inputKey].kg === undefined || state.inputs[inputKey].kg === '') && defaultKg !== '' && defaultKg !== undefined && defaultKg !== null) {
           state.inputs[inputKey].kg = String(defaultKg);
         }
         startTimer(restSec || 90);
@@ -1032,8 +1123,76 @@
       render();
     }
 
+    // Inline Exercise Editor (Save Only for Today OR Permanently)
+    function toggleEditPanel(k) {
+      openMovePickerKey = null;
+      openEditKey = (openEditKey === k) ? null : k;
+      render();
+    }
+
+    function saveExerciseEdit(rId, dId, eIdx, mode) {
+      const k = editKey(rId, dId, eIdx);
+      const nameVal = (document.getElementById(`ed_name_${k}`).value || '').trim();
+      const setsVal = Math.max(1, Math.min(8, parseInt(document.getElementById(`ed_sets_${k}`).value, 10) || 3));
+      const repsVal = (document.getElementById(`ed_reps_${k}`).value || '10–12 reps').trim();
+      const rirVal = (document.getElementById(`ed_rir_${k}`).value || 'RIR 2').trim();
+      const restSecVal = parseInt(document.getElementById(`ed_rest_${k}`).value, 10) || 60;
+      const restLabel = restSecVal >= 120 ? '2:00 min' : `${restSecVal} seg`;
+      const defReps = parseInt(repsVal, 10) || 10;
+
+      if (!nameVal) {
+        showToast('El nombre no puede quedar vacío');
+        return;
+      }
+
+      if (mode === 'once') {
+        if (!state.tempEdits) state.tempEdits = {};
+        state.tempEdits[k] = {
+          name: nameVal,
+          sets: setsVal,
+          reps: repsVal,
+          rir: rirVal,
+          rest: restLabel,
+          restSec: restSecVal,
+          defaultReps: defReps
+        };
+        openEditKey = null;
+        saveState();
+        render();
+        showToast('Editado solo por hoy (al limpiar tildes vuelve al original)');
+      } else {
+        const r = state.routines.find(x => x.id === rId);
+        const day = r && r.days.find(d => d.id === dId);
+        const ex = day && day.exercises[eIdx];
+        if (!ex) return;
+        ex.name = nameVal;
+        ex.sets = setsVal;
+        ex.reps = repsVal;
+        ex.rir = rirVal;
+        ex.rest = restLabel;
+        ex.restSec = restSecVal;
+        ex.defaultReps = defReps;
+        if (state.tempEdits && state.tempEdits[k]) delete state.tempEdits[k];
+        openEditKey = null;
+        saveState();
+        render();
+        showToast('Cambios guardados para siempre');
+      }
+    }
+
+    function restoreTempEdit(rId, dId, eIdx) {
+      const k = editKey(rId, dId, eIdx);
+      if (state.tempEdits && state.tempEdits[k]) {
+        delete state.tempEdits[k];
+        saveState();
+        render();
+        showToast('Ejercicio restaurado al plan original');
+      }
+    }
+
     // One-time exercise move functions
     function toggleMovePicker(key) {
+      openEditKey = null;
       openMovePickerKey = (openMovePickerKey === key) ? null : key;
       render();
     }
@@ -1161,8 +1320,11 @@
       const exName = day.exercises[eIdx].name;
       if (!confirm(`¿Quitar "${exName}" de ${DAY_SHORT[dId] || dId}?`)) return;
       day.exercises.splice(eIdx, 1);
-      // Clear any temp moves pointing to this day to avoid index drift
       state.tempMoves = state.tempMoves.filter(m => !(m.routineId === rId && m.fromDayId === dId));
+      // Clear tempEdits for this day to avoid index mismatch
+      Object.keys(state.tempEdits || {}).forEach(k => {
+        if (k.startsWith(`${rId}_${dId}_`)) delete state.tempEdits[k];
+      });
       saveState();
       render();
       showToast('Ejercicio quitado del día');
@@ -1172,29 +1334,57 @@
       const recs = state.records.filter(r => r.exId === exId);
       if (!recs.length) return null;
       return recs.reduce((best, cur) => {
-        if (cur.kg > best.kg) return cur;
-        if (cur.kg === best.kg && cur.reps > best.reps) return cur;
+        const curKg = parseFloat(cur.kg) || 0;
+        const bestKg = parseFloat(best.kg) || 0;
+        if (curKg > bestKg) return cur;
+        if (curKg === bestKg && (cur.reps || 0) > (best.reps || 0)) return cur;
         return best;
       }, recs[0]);
     }
 
+    // Allows saving with KG + REPS OR ONLY REPS (without KG, e.g. bodyweight dips/triceps/plank)
     function saveBestRecordGeneric(ex, getInputKeyFn) {
-      let bestKg = -1;
-      let bestReps = 0;
+      let bestWeightedKg = -1;
+      let bestWeightedReps = 0;
+      let bestBodyweightReps = 0;
+
       for (let s = 0; s < ex.sets; s++) {
         const k = getInputKeyFn(s);
         const inp = state.inputs[k] || {};
-        const kg = parseFloat(inp.kg);
-        const reps = parseInt(inp.reps, 10) || ex.defaultReps || 0;
-        if (!isNaN(kg) && (kg > bestKg || (kg === bestKg && reps > bestReps))) {
-          bestKg = kg;
-          bestReps = reps;
+        const rawKg = (inp.kg !== undefined && inp.kg !== null) ? String(inp.kg).trim() : '';
+        const rawReps = (inp.reps !== undefined && inp.reps !== null) ? String(inp.reps).trim() : '';
+        const kg = rawKg !== '' ? parseFloat(rawKg) : NaN;
+        const reps = rawReps !== '' ? parseInt(rawReps, 10) : NaN;
+
+        if (!isNaN(kg) && kg > 0) {
+          const effReps = !isNaN(reps) && reps > 0 ? reps : (ex.defaultReps || 0);
+          if (kg > bestWeightedKg || (kg === bestWeightedKg && effReps > bestWeightedReps)) {
+            bestWeightedKg = kg;
+            bestWeightedReps = effReps;
+          }
+        } else if (!isNaN(reps) && reps > 0) {
+          if (reps > bestBodyweightReps) {
+            bestBodyweightReps = reps;
+          }
         }
       }
-      if (bestKg < 0) {
-        showToast('Cargá al menos un peso primero');
+
+      let finalKg = 0;
+      let finalReps = 0;
+      let isBodyweightOnly = false;
+
+      if (bestWeightedKg > 0) {
+        finalKg = bestWeightedKg;
+        finalReps = bestWeightedReps;
+      } else if (bestBodyweightReps > 0) {
+        finalKg = 0;
+        finalReps = bestBodyweightReps;
+        isBodyweightOnly = true;
+      } else {
+        showToast('Cargá al menos un KG o cantidad de REPS primero');
         return;
       }
+
       const today = todayStr();
       const existingIdx = state.records.findIndex(rec => rec.exId === ex.id && rec.date === today);
       const newRec = {
@@ -1202,15 +1392,17 @@
         date: today,
         exId: ex.id,
         exName: ex.name.replace(/^\d+\.\s*/, ''),
-        kg: bestKg,
-        reps: bestReps
+        kg: finalKg,
+        reps: finalReps,
+        bodyweightOnly: isBodyweightOnly
       };
+      const label = formatRecordLabel(newRec);
       if (existingIdx >= 0) {
         state.records[existingIdx] = newRec;
-        showToast(`Marca de hoy actualizada: ${bestKg} kg × ${bestReps}`);
+        showToast(`Marca de hoy actualizada: ${label}`);
       } else {
         state.records.unshift(newRec);
-        showToast(`💾 Guardado: ${bestKg} kg × ${bestReps}`);
+        showToast(`💾 Guardado: ${label}`);
       }
       saveState();
       render();
@@ -1221,7 +1413,7 @@
       if (!r) return;
       const day = r.days.find(d => d.id === origDayId);
       if (!day || !day.exercises[origExIdx]) return;
-      const ex = day.exercises[origExIdx];
+      const { ex } = getEffectiveExercise(rId, origDayId, origExIdx, day.exercises[origExIdx]);
       saveBestRecordGeneric(ex, (s) => setKey(rId, origDayId, origExIdx, s));
     }
 
@@ -1266,7 +1458,8 @@
       saveState();
     }
 
-    function buildExerciseCardHtml(routine, origDayId, origExIdx, ex, tempMoveObj) {
+    function buildExerciseCardHtml(routine, origDayId, origExIdx, baseEx, tempMoveObj) {
+      const { ex, isTempEdited } = getEffectiveExercise(routine.id, origDayId, origExIdx, baseEx);
       const bestPr = getBestPR(ex.id);
       const lastPr = state.records.find(r => r.exId === ex.id);
       const isTemp = !!tempMoveObj;
@@ -1281,7 +1474,7 @@
         const isChk = !!state.checks[chkKey];
         if (isChk) exDone++;
 
-        const chkCall = `toggleCheckKeys('${inputKey}','${prevInputKey}','${chkKey}',${ex.restSec || 90},${ex.defaultReps || 10},'${ex.defaultKg}')`;
+        const chkCall = `toggleCheckKeys('${inputKey}','${prevInputKey}','${chkKey}',${ex.restSec || 90},${ex.defaultReps || 10},'${ex.defaultKg !== undefined && ex.defaultKg !== null ? ex.defaultKg : ''}')`;
 
         if (ex.isSuperset) {
           const l1 = (ex.subLabels && ex.subLabels[0]) || 'A';
@@ -1307,7 +1500,7 @@
             <div class="set-row ${isChk ? 'checked' : ''}">
               <div class="set-num">S${s + 1}</div>
               <div class="inp-group">
-                <input type="number" step="0.5" placeholder="${ex.defaultKg !== '' ? ex.defaultKg : 'kg'}" value="${inp.kg ?? ''}"
+                <input type="number" step="0.5" placeholder="${ex.defaultKg !== '' && ex.defaultKg !== undefined ? ex.defaultKg : 'opc.'}" value="${inp.kg ?? ''}"
                   onchange="updateInput('${inputKey}','kg',this.value)" />
                 <span class="inp-unit">KG</span>
               </div>
@@ -1323,8 +1516,9 @@
         }
       }
 
-      const pickerKey = `${routine.id}_${origDayId}_${origExIdx}`;
-      const showPicker = !isTemp && openMovePickerKey === pickerKey;
+      const cardKey = editKey(routine.id, origDayId, origExIdx);
+      const showPicker = !isTemp && openMovePickerKey === cardKey;
+      const showEditor = !isTemp && openEditKey === cardKey;
       const otherDays = routine.days.filter(d => d.id !== origDayId);
 
       const tempBannerHtml = isTemp ? `
@@ -1336,42 +1530,92 @@
               : `<button class="btn-undo-temp" onclick="removeTempMove('${tempMoveObj.id}','Devuelto a ${DAY_SHORT[tempMoveObj.fromDayId]}')">↩ Devolver</button>`}
           </div>
         </div>
-      ` : '';
+      ` : (isTempEdited ? `
+        <div class="temp-banner edit-banner">
+          <span>✏️ Editado solo por hoy</span>
+          <button class="btn-undo-temp" onclick="restoreTempEdit('${routine.id}','${origDayId}',${origExIdx})">↩ Restaurar original</button>
+        </div>
+      ` : '');
 
       const movePickerHtml = showPicker ? `
         <div class="move-picker">
           <div class="move-picker-title">¿A qué día lo movés solo por esta única vez?</div>
           <div class="move-picker-btns">
             ${otherDays.map(od => `<button class="btn-move" onclick="moveExerciseOnce('${routine.id}','${origDayId}',${origExIdx},'${od.id}')">→ ${DAY_SHORT[od.id] || od.title}</button>`).join('')}
-            <button class="btn-undo-temp" onclick="toggleMovePicker('${pickerKey}')">Cancelar</button>
+            <button class="btn-undo-temp" onclick="toggleMovePicker('${cardKey}')">Cancelar</button>
           </div>
         </div>
       ` : '';
 
+      const editPanelHtml = showEditor ? `
+        <div class="edit-panel">
+          <div class="edit-panel-title">✏️ Editar ejercicio</div>
+          <div>
+            <span class="edit-lbl">Nombre</span>
+            <input type="text" id="ed_name_${cardKey}" value="${escAttr(ex.name)}" />
+          </div>
+          <div class="edit-grid-3">
+            <div>
+              <span class="edit-lbl">Series</span>
+              <input type="number" id="ed_sets_${cardKey}" min="1" max="8" value="${ex.sets}" />
+            </div>
+            <div>
+              <span class="edit-lbl">Reps / Tiempo</span>
+              <input type="text" id="ed_reps_${cardKey}" value="${escAttr(ex.reps)}" />
+            </div>
+            <div>
+              <span class="edit-lbl">Descanso</span>
+              <select id="ed_rest_${cardKey}">
+                <option value="60" ${(ex.restSec || 60) === 60 ? 'selected' : ''}>60 seg</option>
+                <option value="75" ${ex.restSec === 75 ? 'selected' : ''}>75 seg</option>
+                <option value="90" ${ex.restSec === 90 ? 'selected' : ''}>90 seg</option>
+                <option value="120" ${ex.restSec === 120 ? 'selected' : ''}>2:00 m</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <span class="edit-lbl">RIR / Esfuerzo</span>
+            <input type="text" id="ed_rir_${cardKey}" value="${escAttr(ex.rir)}" />
+          </div>
+          <div class="edit-grid-2">
+            <button class="btn-purple" onclick="saveExerciseEdit('${routine.id}','${origDayId}',${origExIdx},'once')">⚡ Solo por hoy</button>
+            <button class="btn-primary" onclick="saveExerciseEdit('${routine.id}','${origDayId}',${origExIdx},'perm')">📌 Para siempre</button>
+          </div>
+          <button class="btn-undo-temp" style="width:100%; padding:7px;" onclick="toggleEditPanel('${cardKey}')">Cancelar</button>
+        </div>
+      ` : '';
+
       const cleanTitle = isTemp ? ex.name.replace(/^\d+\.\s*/, '') : ex.name;
+      const cardClasses = [
+        'ex-card',
+        isTemp ? 'temp-card' : (isTempEdited ? 'temp-edited-card' : ''),
+        exDone === ex.sets ? 'done-card' : ''
+      ].filter(Boolean).join(' ');
 
       return `
-        <div class="ex-card ${isTemp ? 'temp-card' : ''} ${exDone === ex.sets ? 'done-card' : ''}">
+        <div class="${cardClasses}">
           ${tempBannerHtml}
           <div class="ex-head">
             <h3 class="ex-name">${cleanTitle}</h3>
-            ${bestPr ? `<span class="pr-badge">🏆 PR: ${bestPr.kg}kg × ${bestPr.reps}</span>` : ''}
+            ${bestPr ? `<span class="pr-badge">🏆 PR: ${formatRecordLabel(bestPr)}</span>` : ''}
           </div>
           <div class="ex-meta">
             <span class="pill">${ex.sets} × ${ex.reps}</span>
             <span class="pill">${ex.rir}</span>
             <span class="pill pill-rest" onclick="startTimer(${ex.restSec || 90})">⏱ ${ex.rest}</span>
           </div>
-          <div class="why-box">${ex.why} · <em>${ex.cues[0]}</em></div>
+          <div class="why-box">${ex.why} · <em>${(ex.cues && ex.cues[0]) || ''}</em></div>
           <div class="sets-list">${setsHtml}</div>
           <div class="ex-actions">
             <div class="ex-actions-left">
-              <button class="btn-pr" onclick="saveBestRecordByCoords('${routine.id}','${origDayId}',${origExIdx})">💾 Guardar Marca</button>
-              ${!isTemp ? `<button class="btn-move" onclick="toggleMovePicker('${pickerKey}')">↪ Mover 1 vez</button>` : ''}
+              <button class="btn-pr" onclick="saveBestRecordByCoords('${routine.id}','${origDayId}',${origExIdx})">💾 Guardar</button>
+              ${!isTemp ? `<button class="btn-edit" onclick="toggleEditPanel('${cardKey}')">✏️ Editar</button>` : ''}
+              ${!isTemp ? `<button class="btn-move" onclick="toggleMovePicker('${cardKey}')">↪ Mover 1x</button>` : ''}
               ${(!isTemp && ex.isCustom) ? `<button class="btn-del-mini" title="Quitar ejercicio agregado" onclick="deleteCustomExercise('${routine.id}','${origDayId}',${origExIdx})">🗑️</button>` : ''}
             </div>
-            <span class="last-pr">${lastPr ? `Última (${lastPr.date}): ${lastPr.kg}kg × ${lastPr.reps}` : 'Sin marca previa'}</span>
+            <span class="last-pr">${lastPr ? `Última (${lastPr.date}): ${formatRecordLabel(lastPr)}` : 'Sin marca previa'}</span>
           </div>
+          ${editPanelHtml}
           ${movePickerHtml}
         </div>
       `;
@@ -1395,7 +1639,7 @@
           <div class="set-row ${isChk ? 'checked' : ''}">
             <div class="set-num">S${s + 1}</div>
             <div class="inp-group">
-              <input type="number" step="0.5" placeholder="kg" value="${inp.kg ?? ''}"
+              <input type="number" step="0.5" placeholder="opc." value="${inp.kg ?? ''}"
                 onchange="updateInput('${inputKey}','kg',this.value)" />
               <span class="inp-unit">KG</span>
             </div>
@@ -1429,7 +1673,7 @@
           <div class="sets-list">${setsHtml}</div>
           <div class="ex-actions">
             <button class="btn-pr" onclick="saveBestRecordTempExtra('${item.id}')">💾 Guardar Marca</button>
-            <span class="last-pr">${lastPr ? `Guardada: ${lastPr.kg}kg × ${lastPr.reps}` : 'Sin marca guardada'}</span>
+            <span class="last-pr">${lastPr ? `Guardada: ${formatRecordLabel(lastPr)}` : 'Sin marca guardada'}</span>
           </div>
         </div>
       `;
@@ -1445,9 +1689,10 @@
       let totalSets = 0;
       let doneSets = 0;
 
-      day.exercises.forEach((ex, eIdx) => {
+      day.exercises.forEach((baseEx, eIdx) => {
         const movedOut = state.tempMoves.find(m => m.routineId === routine.id && m.fromDayId === day.id && m.origExIdx === eIdx);
         if (movedOut) return;
+        const { ex } = getEffectiveExercise(routine.id, day.id, eIdx, baseEx);
         for (let s = 0; s < ex.sets; s++) {
           totalSets++;
           if (state.checks[setKey(routine.id, day.id, eIdx, s)]) doneSets++;
@@ -1456,8 +1701,9 @@
 
       incomingMoves.forEach(mv => {
         const srcDay = routine.days.find(d => d.id === mv.fromDayId);
-        const ex = srcDay && srcDay.exercises[mv.origExIdx];
-        if (!ex) return;
+        const baseEx = srcDay && srcDay.exercises[mv.origExIdx];
+        if (!baseEx) return;
+        const { ex } = getEffectiveExercise(routine.id, mv.fromDayId, mv.origExIdx, baseEx);
         for (let s = 0; s < ex.sets; s++) {
           totalSets++;
           if (state.checks[tempCheckKey(mv.id, s)]) doneSets++;
@@ -1475,22 +1721,22 @@
 
       const incomingHtml = incomingMoves.map(mv => {
         const srcDay = routine.days.find(d => d.id === mv.fromDayId);
-        const ex = srcDay && srcDay.exercises[mv.origExIdx];
-        if (!ex) return '';
-        return buildExerciseCardHtml(routine, mv.fromDayId, mv.origExIdx, ex, mv);
+        const baseEx = srcDay && srcDay.exercises[mv.origExIdx];
+        if (!baseEx) return '';
+        return buildExerciseCardHtml(routine, mv.fromDayId, mv.origExIdx, baseEx, mv);
       }).join('');
 
-      const cardsHtml = day.exercises.map((ex, eIdx) => {
+      const cardsHtml = day.exercises.map((baseEx, eIdx) => {
         const movedOut = state.tempMoves.find(m => m.routineId === routine.id && m.fromDayId === day.id && m.origExIdx === eIdx);
         if (movedOut) {
           return `
             <div class="moved-out-card">
-              <span>↪ <strong>${ex.name}</strong> movido solo x 1 vez al <strong>${DAY_SHORT[movedOut.toDayId] || movedOut.toDayId}</strong></span>
+              <span>↪ <strong>${baseEx.name}</strong> movido solo x 1 vez al <strong>${DAY_SHORT[movedOut.toDayId] || movedOut.toDayId}</strong></span>
               <button class="btn-undo-temp" onclick="removeTempMove('${movedOut.id}','Ejercicio devuelto al ${DAY_SHORT[day.id]}')">↩ Deshacer</button>
             </div>
           `;
         }
-        return buildExerciseCardHtml(routine, day.id, eIdx, ex, null);
+        return buildExerciseCardHtml(routine, day.id, eIdx, baseEx, null);
       }).join('');
 
       const tempExtrasHtml = dayTempExtras.map(item => buildTempExtraCardHtml(item)).join('');
@@ -1526,7 +1772,7 @@
       const extra = getTodayExtra(day.id);
 
       return `
-        <div class="rule-banner">Siempre 1° KG × 2° REPS · Pellizcá con 2 dedos para zoom · Usá "↪ Mover 1 vez" si no llegás</div>
+        <div class="rule-banner">1° KG (opcional en peso corporal) × 2° REPS · Zoom libre 2 dedos · Podés ✏️ Editar o ↪ Mover 1x</div>
         <div class="day-banner">
           <div class="day-banner-top">
             <div>
@@ -1594,10 +1840,18 @@
       });
       state.tempExtras = state.tempExtras.filter(e => !(e.routineId === rId && e.dayId === dId));
 
+      let clearedEdits = 0;
+      Object.keys(state.tempEdits || {}).forEach(k => {
+        if (k.startsWith(`${rId}_${dId}_`)) {
+          delete state.tempEdits[k];
+          clearedEdits++;
+        }
+      });
+
       saveState();
       render();
-      showToast((movedHere.length || extrasHere.length)
-        ? 'Tildes limpios y ejercicios temporales devueltos al plan normal'
+      showToast((movedHere.length || extrasHere.length || clearedEdits)
+        ? 'Tildes limpios y cambios temporales restaurados al plan base'
         : 'Tildes limpios (KG y marcas intactos)');
     }
 
@@ -1671,14 +1925,17 @@
         </tr>
       `).join('') || '<tr><td colspan="3" style="color:var(--muted);">Sin actividades extra registradas aún.</td></tr>';
 
-      const prRows = filteredRecs.slice(0, 25).map(r => `
-        <tr>
-          <td>${r.date}</td>
-          <td>${r.exName}</td>
-          <td><strong>${r.kg} × ${r.reps}</strong></td>
-          <td style="color:var(--accent); font-weight:700;">${calc1RM(r.kg, r.reps)} kg</td>
-        </tr>
-      `).join('');
+      const prRows = filteredRecs.slice(0, 25).map(r => {
+        const hasKg = (parseFloat(r.kg) || 0) > 0;
+        return `
+          <tr>
+            <td>${r.date}</td>
+            <td>${r.exName}</td>
+            <td><strong>${hasKg ? `${r.kg} × ${r.reps}` : `${r.reps} reps`}</strong></td>
+            <td style="color:var(--accent); font-weight:700;">${hasKg ? `${calc1RM(r.kg, r.reps)} kg` : 'Peso corp.'}</td>
+          </tr>
+        `;
+      }).join('');
 
       return `
         <div class="stat-box">
@@ -1729,7 +1986,7 @@
             </select>
           </div>
           <table class="clean-tbl">
-            <thead><tr><th>Fecha</th><th>Ejercicio</th><th>KG×REP</th><th>1RM Est.</th></tr></thead>
+            <thead><tr><th>Fecha</th><th>Ejercicio</th><th>Marca</th><th>1RM / Tipo</th></tr></thead>
             <tbody>${prRows}</tbody>
           </table>
         </div>
@@ -1803,7 +2060,7 @@
             Renombrá la rutina activa o duplicála para armar otro bloque (ej. Fuerza Banca 100 kg o Mantenimiento) sin perder marcas.
           </p>
           <div class="row-form">
-            <input type="text" id="renameRoutineInp" value="${r.name}" style="flex:1;" />
+            <input type="text" id="renameRoutineInp" value="${escAttr(r.name)}" style="flex:1;" />
             <button class="btn-primary" onclick="renameActiveRoutine()">Renombrar</button>
           </div>
           <button class="t-btn" style="width:100%; padding:10px;" onclick="cloneActiveRoutine()">➕ Duplicar rutina actual como nueva</button>
@@ -1848,6 +2105,7 @@
           if (!data.routines) throw new Error('Formato inválido');
           if (!data.tempMoves) data.tempMoves = [];
           if (!data.tempExtras) data.tempExtras = [];
+          if (!data.tempEdits) data.tempEdits = {};
           if (!data.extraActivity) data.extraActivity = [];
           state = data;
           saveState();
@@ -1862,8 +2120,8 @@
       reader.readAsText(file);
     }
 
-    function resetToV5() {
-      if (!confirm('¿Actualizar a la rutina v5 (4/5/5/6 ejercicios) conservando tus récords, peso y actividad extra?')) return;
+    function resetToV6() {
+      if (!confirm('¿Actualizar a la rutina base v6 (4/5/5/6 ejercicios) conservando tus récords, peso y actividad extra?')) return;
       const keptRecords = state.records || [];
       const keptWeights = state.weights || [];
       const keptExtra = state.extraActivity || [];
@@ -1877,15 +2135,15 @@
       applyFontScale();
       renderRoutineSelect();
       render();
-      showToast('Rutina v5 actualizada');
+      showToast('Rutina v6 actualizada');
     }
 
     function renderConfig() {
       return `
         <div class="stat-box">
-          <h3>💾 Backup y Sincronización (v5)</h3>
+          <h3>💾 Backup y Sincronización (v6)</h3>
           <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
-            Exportá tus datos en JSON o importá tu respaldo <code>fit51_backup_v5.json</code>.
+            Exportá tus datos en JSON o importá tu respaldo <code>fit51_backup_v6.json</code>.
           </p>
           <div style="display:flex; flex-direction:column; gap:10px;">
             <button class="btn-primary" onclick="exportBackup()">⬇️ Descargar Backup JSON</button>
@@ -1893,7 +2151,7 @@
               ⬆️ Importar Backup JSON
               <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
             </label>
-            <button class="btn-danger" onclick="resetToV5()">🔄 Aplicar Rutina v5 (conserva récords y peso)</button>
+            <button class="btn-danger" onclick="resetToV6()">🔄 Aplicar Rutina v6 (conserva récords y peso)</button>
           </div>
         </div>
       `;
