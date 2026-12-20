@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="theme-color" content="#0b0f17" />
-  <title>Estética 51 OS · v6</title>
+  <title>Estética 51 OS · v7</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -285,6 +285,37 @@
       font-weight: 800;
       font-size: 1.05rem;
       margin: 0;
+    }
+    .ex-head-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .ord-btns {
+      display: flex;
+      gap: 3px;
+    }
+    .ord-btn {
+      background: #0b0f17;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      border-radius: 7px;
+      width: 28px;
+      height: 28px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .ord-btn:active { transform: scale(0.92); }
+    .ord-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
     }
     .pr-badge {
       background: rgba(245, 158, 11, 0.16);
@@ -821,7 +852,7 @@
 <body>
   <header>
     <div class="top-row">
-      <div class="brand">Estética 51 <span class="badge-v">v6</span></div>
+      <div class="brand">Estética 51 <span class="badge-v">v7</span></div>
       <div class="top-controls">
         <button class="icon-btn" id="fontBtn" title="Cambiar tamaño de letra">A (18)</button>
         <button class="icon-btn" id="wakeBtn" title="Mantener pantalla encendida">☀️</button>
@@ -858,7 +889,7 @@
 
   <script>
     const STORAGE_KEY = 'fit51_os_data_v1';
-    const DEFAULT_STATE = {"version": 6, "routines": [{"id": "estetica_v", "name": "Plan A · Estética & Efecto V (4d)", "days": [{"id": "d1", "title": "Día 1 · Pecho y Empuje", "subtitle": "Fuerza pesada + Fondos en paralelas", "type": "Fuerza", "tagClass": "tag-fuerza", "cardioTip": "25–30 min de cinta a inclinación 8–10 (~5 km/h) clavado en 115–125 BPM.", "exercises": [{"id": "press_banca", "name": "1. Press de Banca Plano (Barra)", "sets": 4, "reps": "5–6 reps", "rir": "Top RIR 1 · Resto RIR 2", "rest": "2:00 min", "restSec": 120, "defaultKg": 80, "defaultReps": 5, "why": "Señal mecánica pesada para conservar masa muscular durante el déficit.", "cues": ["1ra serie efectiva con carga alta frenando 1 rep antes del fallo (RIR 1); bajá 10% en las siguientes si hace falta.", "Exhalá al empujar la barra."]}, {"id": "press_inclinado_manc", "name": "2. Press Inclinado (Mancuernas 30°)", "sets": 3, "reps": "8–10 reps", "rir": "RIR 2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 9, "why": "Desarrolla pectoral superior (clavicular).", "cues": ["Banco a 30° (no 45°). Controlá la bajada en 2 segundos."]}, {"id": "press_militar", "name": "3. Press Militar (Barra/Mancuernas)", "sets": 3, "reps": "6–8 reps", "rir": "RIR 1–2", "rest": "2:00 min", "restSec": 120, "defaultKg": 50, "defaultReps": 8, "why": "Fuerza estructural en hombros.", "cues": ["Apretá glúteos y abdomen para no arquear la cintura."]}, {"id": "fondos_paralelas", "name": "4. Fondos en Paralelas (Estación Abs)", "sets": 3, "reps": "10–15 reps", "rir": "RIR 1–2", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 12, "why": "Trabajo potente de tríceps y pecho bajo con peso corporal (podés dejar KG vacío y anotar solo REPS, o sumar lastre).", "cues": ["Torso erguido para enfocar tríceps; bajá controlado hasta 90° sin adelantar hombros."]}]}, {"id": "d2", "title": "Día 2 · Espalda, Piernas y Bíceps", "subtitle": "Fuerza base · Ideal pre-Funcional", "type": "Fuerza", "tagClass": "tag-fuerza", "cardioTip": "Si la lumbar quedó cargada por sentadillas/peso muerto, bajá inclinación a 6 para sostener 120 BPM.", "exercises": [{"id": "sentadillas", "name": "1. Sentadillas con Barra", "sets": 4, "reps": "8–10 reps", "rir": "Top RIR 1–2 · Resto RIR 2–3", "rest": "2:00 min", "restSec": 120, "defaultKg": 80, "defaultReps": 9, "why": "Estímulo muscular y metabólico global.", "cues": ["1 serie principal pesada a RIR 1–2; el resto fluido a RIR 2–3."]}, {"id": "dominadas_jalon", "name": "2. Dominadas o Jalón al Pecho (Ancho)", "sets": 4, "reps": "8–10 reps", "rir": "RIR 1–2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 9, "why": "Abre el dorsal ancho para achicar visualmente la cintura.", "cues": ["Llevá los codos hacia los bolsillos; no tires con los bíceps."]}, {"id": "peso_muerto_rumano", "name": "3. Peso Muerto Rumano (Femoral)", "sets": 4, "reps": "8–10 reps", "rir": "RIR 2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 10, "why": "Equilibra femorales y glúteos frente al cuádriceps.", "cues": ["Cadera hacia atrás con rodillas semibloqueadas hasta estirar isquios."]}, {"id": "remo_pecho", "name": "4. Remo con Apoyo en Pecho", "sets": 3, "reps": "8–10 reps", "rir": "RIR 2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 10, "why": "Densidad de espalda media sin fatigar la zona lumbar.", "cues": ["Juntá escápulas atrás en cada repetición."]}, {"id": "curl_biceps", "name": "5. Curl de Bíceps (Barra W)", "sets": 3, "reps": "10–12 reps", "rir": "RIR 2", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 10, "why": "Trabajo directo de bíceps con agarre cómodo para muñecas.", "cues": ["Sin balanceo lumbar; bajada controlada en 2 segundos."]}]}, {"id": "d3", "title": "Día 3 · Pecho, Hombro Lat. y Core", "subtitle": "Estética y amplitud sin fatiga neural", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25–30 min de cinta Zona 2 (115–125 BPM).", "exercises": [{"id": "press_inclinado_maq", "name": "1. Press Inclinado (Máquina/Multipower)", "sets": 3, "reps": "8–10 reps", "rir": "RIR 2–3", "rest": "90 seg", "restSec": 90, "defaultKg": 25, "defaultReps": 10, "why": "Frecuencia 2 de pectoral con estabilidad guiada.", "cues": ["Guardá 2–3 repeticiones en reserva."]}, {"id": "aperturas_polea", "name": "2. Aperturas en Polea / Contractora", "sets": 3, "reps": "12–15 reps", "rir": "RIR 2", "rest": "60 seg", "restSec": 60, "defaultKg": 20, "defaultReps": 12, "why": "Tensión constante para corte pectoral.", "cues": ["Codos semiflexionados fijos durante todo el recorrido."]}, {"id": "vuelos_laterales", "name": "3. Vuelos Laterales (Mancuernas)", "sets": 4, "reps": "12–15 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 14, "why": "Ensancha hombro lateral fresco para potenciar el efecto V.", "cues": ["Subí codos hacia los costados sin envión ni encoger trapecios."]}, {"id": "triceps_soga", "name": "4. Extensión de Tríceps en Polea / Soga", "sets": 3, "reps": "12–15 reps", "rir": "RIR 2", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 12, "why": "Frecuencia 2 de tríceps sin estrés en codos.", "cues": ["Abrí la soga abajo bloqueando codos pegados al torso."]}, {"id": "plancha_core", "name": "5. Plancha Abdominal RKC / Rueda", "sets": 3, "reps": "35–45 seg", "rir": "Firme", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 40, "why": "Aplana abdomen bajo sin ensanchar cintura (dejá KG vacío y en REPS anotá segundos).", "cues": ["Apretá glúteos y abdomen fuerte exhalando despacio."]}]}, {"id": "d4", "title": "Día 4 · Espalda, Piernas y Brazos", "subtitle": "Bombeo estético sin carga axial", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "20–25 min de cinta suave a 115–120 BPM.", "exercises": [{"id": "jalon_neutro", "name": "1. Jalón al Pecho Agarre Neutro", "sets": 4, "reps": "10–12 reps", "rir": "RIR 2", "rest": "75 seg", "restSec": 75, "defaultKg": 70, "defaultReps": 12, "why": "Enfoca inserción baja del dorsal.", "cues": ["Sacá pecho hacia el triángulo al bajar."]}, {"id": "prensa_45", "name": "2. Prensa 45° o Sentadilla Búlgara", "sets": 3, "reps": "10–12 reps", "rir": "RIR 2–3", "rest": "90 seg", "restSec": 90, "defaultKg": 120, "defaultReps": 12, "why": "Carga fuerte de piernas cuidando la columna.", "cues": ["No despegues la cola del respaldo abajo."]}, {"id": "camilla_isquios", "name": "3. Camilla de Isquios (Leg Curl)", "sets": 3, "reps": "12–15 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "defaultKg": 50, "defaultReps": 12, "why": "Aislamiento de femorales.", "cues": ["Cadera pegada al banco al flexionar."]}, {"id": "sillon_cuadriceps", "name": "4. Sillón de Cuádriceps", "sets": 3, "reps": "12–15 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "defaultKg": 75, "defaultReps": 12, "why": "Detalle y corte muscular del muslo.", "cues": ["Pausa de 1 seg arriba apretando el cuádriceps."]}, {"id": "remo_polea_baja", "name": "5. Remo en Polea Baja", "sets": 3, "reps": "10–12 reps", "rir": "RIR 2", "rest": "75 seg", "restSec": 75, "defaultKg": 60, "defaultReps": 12, "why": "Densidad dorsal en Frecuencia 2.", "cues": ["Espalda neutra sin balancearse."]}, {"id": "gemelos_biceps_ss", "name": "6. Superserie: Gemelos + Bíceps Barra W", "sets": 3, "reps": "15 + 12 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "isSuperset": true, "subLabels": ["Gemelos", "Bíceps W"], "defaultKg": 15, "defaultReps": 15, "why": "Remate estético de pantorrillas y brazos con registros separados.", "cues": ["Pausa de 1 seg abajo en gemelos; pasá directo a curl Barra W sin balanceo."]}]}]}, {"id": "deload_rir3", "name": "Plan B · Semana Descarga (RIR 3-4)", "days": [{"id": "d1", "title": "Día 1 · Empujes Suaves (Deload)", "subtitle": "Semana 5 de descarga articular · 60% volumen", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata suave en Zona 2 (115 BPM).", "exercises": [{"id": "press_banca", "name": "1. Press de Banca Plano (Barra)", "sets": 3, "reps": "6 reps", "rir": "RIR 3–4 (Fluido)", "rest": "90 seg", "restSec": 90, "defaultKg": 70, "defaultReps": 6, "why": "Mantiene patrón neuromuscular dejando descansar tendones.", "cues": ["Mové el peso rápido y controlado, lejos del fallo."]}, {"id": "press_militar", "name": "2. Press Militar (Mancuernas)", "sets": 2, "reps": "8 reps", "rir": "RIR 3–4", "rest": "90 seg", "restSec": 90, "defaultKg": 40, "defaultReps": 8, "why": "Descarga de hombros.", "cues": ["Técnica estricta sin fatiga."]}, {"id": "fondos_paralelas", "name": "3. Fondos en Paralelas (Suave)", "sets": 2, "reps": "10 reps", "rir": "RIR 3–4", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 10, "why": "Bombeo articular suave (solo reps).", "cues": ["Controlado, lejos del fallo."]}]}, {"id": "d2", "title": "Día 2 · Tracción y Piernas (Deload)", "subtitle": "Recuperación de SNC y zona lumbar", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata suave en Zona 2 (115 BPM).", "exercises": [{"id": "sentadillas", "name": "1. Sentadillas con Barra", "sets": 3, "reps": "8 reps", "rir": "RIR 3–4", "rest": "90 seg", "restSec": 90, "defaultKg": 65, "defaultReps": 8, "why": "Lubrica cadera y rodillas sin estrés.", "cues": ["Frená cuando todavía te sobran 3 o 4 reps."]}, {"id": "dominadas_jalon", "name": "2. Jalón al Pecho", "sets": 3, "reps": "10 reps", "rir": "RIR 3", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 10, "why": "Tracción suave.", "cues": ["Estiramiento completo arriba."]}]}, {"id": "d3", "title": "Día 3 · Torso, Hombro y Core (Deload)", "subtitle": "Movilidad y control", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata en Zona 2.", "exercises": [{"id": "press_inclinado_maq", "name": "1. Press Inclinado Máquina", "sets": 2, "reps": "10 reps", "rir": "RIR 3–4", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 10, "why": "Estímulo liviano.", "cues": ["Fluido."]}, {"id": "vuelos_laterales", "name": "2. Vuelos Laterales", "sets": 3, "reps": "12 reps", "rir": "RIR 3", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 12, "why": "Irrigación lateral sin fatiga.", "cues": ["Fluido."]}, {"id": "plancha_core", "name": "3. Plancha Abdominal", "sets": 2, "reps": "35 seg", "rir": "Firme", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 35, "why": "Activación core.", "cues": ["Respiración controlada."]}]}, {"id": "d4", "title": "Día 4 · Full Body Liviano (Deload)", "subtitle": "Cierre de semana de descarga", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata en Zona 2.", "exercises": [{"id": "prensa_45", "name": "1. Prensa 45°", "sets": 2, "reps": "12 reps", "rir": "RIR 3–4", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 12, "why": "Bombeo sin carga axial.", "cues": ["Fluido."]}, {"id": "remo_polea_baja", "name": "2. Remo en Polea Baja", "sets": 2, "reps": "12 reps", "rir": "RIR 3", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 12, "why": "Postura y densidad liviana.", "cues": ["Controlado."]}]}]}], "activeRoutineId": "estetica_v", "checks": {}, "inputs": {"estetica_v_d3_e0_s0": {"kg": "25", "reps": "11"}, "estetica_v_d3_e0_s1": {"kg": "25", "reps": "11"}, "estetica_v_d3_e0_s2": {"kg": "25", "reps": "10"}, "estetica_v_d3_e1_s0": {"kg": "20", "reps": "12"}, "estetica_v_d3_e1_s1": {"kg": "20", "reps": "12"}, "estetica_v_d3_e1_s2": {"kg": "20", "reps": "12"}, "estetica_v_d4_e0_s0": {"kg": "70", "reps": "11"}, "estetica_v_d4_e0_s1": {"kg": "70", "reps": "10"}, "estetica_v_d4_e0_s2": {"kg": "70", "reps": "10"}, "estetica_v_d4_e0_s3": {"kg": "65", "reps": "10"}, "estetica_v_d4_e1_s0": {"kg": "120", "reps": "12"}, "estetica_v_d4_e1_s1": {"kg": "120", "reps": "12"}, "estetica_v_d4_e1_s2": {"kg": "120", "reps": "12"}, "estetica_v_d4_e2_s0": {"kg": "45", "reps": "12"}, "estetica_v_d4_e2_s1": {"kg": "50", "reps": "12"}, "estetica_v_d4_e2_s2": {"kg": "50", "reps": "12"}, "estetica_v_d4_e3_s0": {"kg": "75", "reps": "11"}, "estetica_v_d4_e3_s1": {"kg": "75", "reps": "10"}, "estetica_v_d4_e3_s2": {"kg": "75", "reps": "9"}, "estetica_v_d4_e4_s0": {"kg": "55", "reps": "12"}, "estetica_v_d4_e4_s1": {"kg": "55", "reps": "12"}, "estetica_v_d4_e4_s2": {"kg": "60", "reps": "10"}, "estetica_v_d4_e5_s0": {"kg": "15", "reps": "12", "kg2": "", "reps2": "12"}, "estetica_v_d4_e5_s1": {"kg": "15", "reps": "11", "kg2": "", "reps2": "12"}, "estetica_v_d4_e5_s2": {"kg": "15", "reps": "10", "kg2": "", "reps2": "12"}}, "tempMoves": [], "tempExtras": [], "tempEdits": {}, "extraActivity": [], "records": [{"id": 1796485825113, "date": "5/12", "exId": "gemelos_biceps_ss", "exName": "Superserie: Gemelos + Bíceps Barra W", "kg": 15, "reps": 12}, {"id": 1796485137006, "date": "5/12", "exId": "remo_polea_baja", "exName": "Remo en Polea Baja", "kg": 60, "reps": 10}, {"id": 1796484408008, "date": "5/12", "exId": "sillon_cuadriceps", "exName": "Sillón de Cuádriceps", "kg": 75, "reps": 11}, {"id": 1796483955500, "date": "5/12", "exId": "camilla_isquios", "exName": "Camilla de Isquios (Leg Curl)", "kg": 50, "reps": 12}, {"id": 1796483400534, "date": "5/12", "exId": "prensa_45", "exName": "Prensa 45° o Sentadilla Búlgara", "kg": 120, "reps": 12}, {"id": 1796482995205, "date": "5/12", "exId": "jalon_neutro", "exName": "Jalón al Pecho Agarre Neutro", "kg": 70, "reps": 11}, {"id": 1796257165980, "date": "2/12", "exId": "face_pulls", "exName": "Face Pulls o Pájaros (Posterior)", "kg": 45, "reps": 15}, {"id": 1796257147566, "date": "2/12", "exId": "vuelos_polea", "exName": "Vuelos Laterales en Polea Baja", "kg": 12, "reps": 14}, {"id": 1796257116640, "date": "2/12", "exId": "aperturas_polea", "exName": "Aperturas en Polea / Contractora", "kg": 20, "reps": 12}, {"id": 1796257053705, "date": "2/12", "exId": "press_inclinado_maq", "exName": "Press Inclinado (Máquina/Multipower)", "kg": 25, "reps": 11}, {"id": 1, "date": "Inicio", "exId": "press_banca", "exName": "Press de Banca Plano (Barra)", "kg": 80, "reps": 5}, {"id": 2, "date": "Inicio", "exId": "press_militar", "exName": "Press Militar (Barra/Mancuernas)", "kg": 50, "reps": 8}, {"id": 3, "date": "Inicio", "exId": "sentadillas", "exName": "Sentadillas con Barra", "kg": 80, "reps": 10}], "weights": [{"date": "4/12", "val": 82.2}, {"date": "Inicio", "val": 82.0}], "fontScale": 0};
+    const DEFAULT_STATE = {"version": 7, "routines": [{"id": "estetica_v", "name": "Plan A · Estética & Efecto V (4d)", "days": [{"id": "d1", "title": "Día 1 · Pecho y Empuje", "subtitle": "Fuerza pesada + Fondos en paralelas", "type": "Fuerza", "tagClass": "tag-fuerza", "cardioTip": "25–30 min de cinta a inclinación 8–10 (~5 km/h) clavado en 115–125 BPM.", "exercises": [{"id": "press_banca", "name": "1. Press de Banca Plano (Barra)", "sets": 4, "reps": "5–6 reps", "rir": "Top RIR 1 · Resto RIR 2", "rest": "2:00 min", "restSec": 120, "defaultKg": 80, "defaultReps": 5, "why": "Señal mecánica pesada para conservar masa muscular durante el déficit.", "cues": ["1ra serie efectiva con carga alta frenando 1 rep antes del fallo (RIR 1); bajá 10% en las siguientes si hace falta.", "Exhalá al empujar la barra."]}, {"id": "press_inclinado_manc", "name": "2. Press Inclinado (Mancuernas 30°)", "sets": 3, "reps": "8–10 reps", "rir": "RIR 2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 9, "why": "Desarrolla pectoral superior (clavicular).", "cues": ["Banco a 30° (no 45°). Controlá la bajada en 2 segundos."]}, {"id": "press_militar", "name": "3. Press Militar (Barra/Mancuernas)", "sets": 3, "reps": "6–8 reps", "rir": "RIR 1–2", "rest": "2:00 min", "restSec": 120, "defaultKg": 50, "defaultReps": 8, "why": "Fuerza estructural en hombros.", "cues": ["Apretá glúteos y abdomen para no arquear la cintura."]}, {"id": "fondos_paralelas", "name": "4. Fondos en Paralelas (Estación Abs)", "sets": 3, "reps": "10–15 reps", "rir": "RIR 1–2", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 12, "why": "Trabajo potente de tríceps y pecho bajo con peso corporal (podés dejar KG vacío y anotar solo REPS, o sumar lastre).", "cues": ["Torso erguido para enfocar tríceps; bajá controlado hasta 90° sin adelantar hombros."]}]}, {"id": "d2", "title": "Día 2 · Espalda, Piernas y Bíceps", "subtitle": "Fuerza base · Ideal pre-Funcional", "type": "Fuerza", "tagClass": "tag-fuerza", "cardioTip": "Si la lumbar quedó cargada por sentadillas/peso muerto, bajá inclinación a 6 para sostener 120 BPM.", "exercises": [{"id": "sentadillas", "name": "1. Sentadillas con Barra", "sets": 4, "reps": "8–10 reps", "rir": "Top RIR 1–2 · Resto RIR 2–3", "rest": "2:00 min", "restSec": 120, "defaultKg": 80, "defaultReps": 9, "why": "Estímulo muscular y metabólico global.", "cues": ["1 serie principal pesada a RIR 1–2; el resto fluido a RIR 2–3."]}, {"id": "dominadas_jalon", "name": "2. Dominadas o Jalón al Pecho (Ancho)", "sets": 4, "reps": "8–10 reps", "rir": "RIR 1–2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 9, "why": "Abre el dorsal ancho para achicar visualmente la cintura.", "cues": ["Llevá los codos hacia los bolsillos; no tires con los bíceps."]}, {"id": "peso_muerto_rumano", "name": "3. Peso Muerto Rumano (Femoral)", "sets": 4, "reps": "8–10 reps", "rir": "RIR 2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 10, "why": "Equilibra femorales y glúteos frente al cuádriceps.", "cues": ["Cadera hacia atrás con rodillas semibloqueadas hasta estirar isquios."]}, {"id": "remo_pecho", "name": "4. Remo con Apoyo en Pecho", "sets": 3, "reps": "8–10 reps", "rir": "RIR 2", "rest": "90 seg", "restSec": 90, "defaultKg": "", "defaultReps": 10, "why": "Densidad de espalda media sin fatigar la zona lumbar.", "cues": ["Juntá escápulas atrás en cada repetición."]}, {"id": "curl_biceps", "name": "5. Curl de Bíceps (Barra W)", "sets": 3, "reps": "10–12 reps", "rir": "RIR 2", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 10, "why": "Trabajo directo de bíceps con agarre cómodo para muñecas.", "cues": ["Sin balanceo lumbar; bajada controlada en 2 segundos."]}]}, {"id": "d3", "title": "Día 3 · Pecho, Hombro Lat. y Core", "subtitle": "Estética y amplitud sin fatiga neural", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25–30 min de cinta Zona 2 (115–125 BPM).", "exercises": [{"id": "press_inclinado_maq", "name": "1. Press Inclinado (Máquina/Multipower)", "sets": 3, "reps": "8–10 reps", "rir": "RIR 2–3", "rest": "90 seg", "restSec": 90, "defaultKg": 25, "defaultReps": 10, "why": "Frecuencia 2 de pectoral con estabilidad guiada.", "cues": ["Guardá 2–3 repeticiones en reserva."]}, {"id": "aperturas_polea", "name": "2. Aperturas en Polea / Contractora", "sets": 3, "reps": "12–15 reps", "rir": "RIR 2", "rest": "60 seg", "restSec": 60, "defaultKg": 20, "defaultReps": 12, "why": "Tensión constante para corte pectoral.", "cues": ["Codos semiflexionados fijos durante todo el recorrido."]}, {"id": "vuelos_laterales", "name": "3. Vuelos Laterales (Mancuernas)", "sets": 4, "reps": "12–15 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 14, "why": "Ensancha hombro lateral fresco para potenciar el efecto V.", "cues": ["Subí codos hacia los costados sin envión ni encoger trapecios."]}, {"id": "triceps_soga", "name": "4. Extensión de Tríceps en Polea / Soga", "sets": 3, "reps": "12–15 reps", "rir": "RIR 2", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 12, "why": "Frecuencia 2 de tríceps sin estrés en codos.", "cues": ["Abrí la soga abajo bloqueando codos pegados al torso."]}, {"id": "plancha_core", "name": "5. Plancha Abdominal RKC / Rueda", "sets": 3, "reps": "35–45 seg", "rir": "Firme", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 40, "why": "Aplana abdomen bajo sin ensanchar cintura (dejá KG vacío y en REPS anotá segundos).", "cues": ["Apretá glúteos y abdomen fuerte exhalando despacio."]}]}, {"id": "d4", "title": "Día 4 · Espalda, Piernas y Brazos", "subtitle": "Bombeo estético sin carga axial", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "20–25 min de cinta suave a 115–120 BPM.", "exercises": [{"id": "jalon_neutro", "name": "1. Jalón al Pecho Agarre Neutro", "sets": 4, "reps": "10–12 reps", "rir": "RIR 2", "rest": "75 seg", "restSec": 75, "defaultKg": 70, "defaultReps": 12, "why": "Enfoca inserción baja del dorsal.", "cues": ["Sacá pecho hacia el triángulo al bajar."]}, {"id": "prensa_45", "name": "2. Prensa 45° o Sentadilla Búlgara", "sets": 3, "reps": "10–12 reps", "rir": "RIR 2–3", "rest": "90 seg", "restSec": 90, "defaultKg": 120, "defaultReps": 12, "why": "Carga fuerte de piernas cuidando la columna.", "cues": ["No despegues la cola del respaldo abajo."]}, {"id": "camilla_isquios", "name": "3. Camilla de Isquios (Leg Curl)", "sets": 3, "reps": "12–15 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "defaultKg": 50, "defaultReps": 12, "why": "Aislamiento de femorales.", "cues": ["Cadera pegada al banco al flexionar."]}, {"id": "sillon_cuadriceps", "name": "4. Sillón de Cuádriceps", "sets": 3, "reps": "12–15 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "defaultKg": 75, "defaultReps": 12, "why": "Detalle y corte muscular del muslo.", "cues": ["Pausa de 1 seg arriba apretando el cuádriceps."]}, {"id": "remo_polea_baja", "name": "5. Remo en Polea Baja", "sets": 3, "reps": "10–12 reps", "rir": "RIR 2", "rest": "75 seg", "restSec": 75, "defaultKg": 60, "defaultReps": 12, "why": "Densidad dorsal en Frecuencia 2.", "cues": ["Espalda neutra sin balancearse."]}, {"id": "gemelos_biceps_ss", "name": "6. Superserie: Gemelos + Bíceps Barra W", "sets": 3, "reps": "15 + 12 reps", "rir": "RIR 1–2", "rest": "60 seg", "restSec": 60, "isSuperset": true, "subLabels": ["Gemelos", "Bíceps W"], "defaultKg": 15, "defaultReps": 15, "why": "Remate estético de pantorrillas y brazos con registros separados.", "cues": ["Pausa de 1 seg abajo en gemelos; pasá directo a curl Barra W sin balanceo."]}]}]}, {"id": "deload_rir3", "name": "Plan B · Semana Descarga (RIR 3-4)", "days": [{"id": "d1", "title": "Día 1 · Empujes Suaves (Deload)", "subtitle": "Semana 5 de descarga articular · 60% volumen", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata suave en Zona 2 (115 BPM).", "exercises": [{"id": "press_banca", "name": "1. Press de Banca Plano (Barra)", "sets": 3, "reps": "6 reps", "rir": "RIR 3–4 (Fluido)", "rest": "90 seg", "restSec": 90, "defaultKg": 70, "defaultReps": 6, "why": "Mantiene patrón neuromuscular dejando descansar tendones.", "cues": ["Mové el peso rápido y controlado, lejos del fallo."]}, {"id": "press_militar", "name": "2. Press Militar (Mancuernas)", "sets": 2, "reps": "8 reps", "rir": "RIR 3–4", "rest": "90 seg", "restSec": 90, "defaultKg": 40, "defaultReps": 8, "why": "Descarga de hombros.", "cues": ["Técnica estricta sin fatiga."]}, {"id": "fondos_paralelas", "name": "3. Fondos en Paralelas (Suave)", "sets": 2, "reps": "10 reps", "rir": "RIR 3–4", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 10, "why": "Bombeo articular suave (solo reps).", "cues": ["Controlado, lejos del fallo."]}]}, {"id": "d2", "title": "Día 2 · Tracción y Piernas (Deload)", "subtitle": "Recuperación de SNC y zona lumbar", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata suave en Zona 2 (115 BPM).", "exercises": [{"id": "sentadillas", "name": "1. Sentadillas con Barra", "sets": 3, "reps": "8 reps", "rir": "RIR 3–4", "rest": "90 seg", "restSec": 90, "defaultKg": 65, "defaultReps": 8, "why": "Lubrica cadera y rodillas sin estrés.", "cues": ["Frená cuando todavía te sobran 3 o 4 reps."]}, {"id": "dominadas_jalon", "name": "2. Jalón al Pecho", "sets": 3, "reps": "10 reps", "rir": "RIR 3", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 10, "why": "Tracción suave.", "cues": ["Estiramiento completo arriba."]}]}, {"id": "d3", "title": "Día 3 · Torso, Hombro y Core (Deload)", "subtitle": "Movilidad y control", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata en Zona 2.", "exercises": [{"id": "press_inclinado_maq", "name": "1. Press Inclinado Máquina", "sets": 2, "reps": "10 reps", "rir": "RIR 3–4", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 10, "why": "Estímulo liviano.", "cues": ["Fluido."]}, {"id": "vuelos_laterales", "name": "2. Vuelos Laterales", "sets": 3, "reps": "12 reps", "rir": "RIR 3", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 12, "why": "Irrigación lateral sin fatiga.", "cues": ["Fluido."]}, {"id": "plancha_core", "name": "3. Plancha Abdominal", "sets": 2, "reps": "35 seg", "rir": "Firme", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 35, "why": "Activación core.", "cues": ["Respiración controlada."]}]}, {"id": "d4", "title": "Día 4 · Full Body Liviano (Deload)", "subtitle": "Cierre de semana de descarga", "type": "Estética", "tagClass": "tag-estetica", "cardioTip": "25 min caminata en Zona 2.", "exercises": [{"id": "prensa_45", "name": "1. Prensa 45°", "sets": 2, "reps": "12 reps", "rir": "RIR 3–4", "rest": "75 seg", "restSec": 75, "defaultKg": "", "defaultReps": 12, "why": "Bombeo sin carga axial.", "cues": ["Fluido."]}, {"id": "remo_polea_baja", "name": "2. Remo en Polea Baja", "sets": 2, "reps": "12 reps", "rir": "RIR 3", "rest": "60 seg", "restSec": 60, "defaultKg": "", "defaultReps": 12, "why": "Postura y densidad liviana.", "cues": ["Controlado."]}]}]}], "activeRoutineId": "estetica_v", "checks": {}, "inputs": {"estetica_v_d3_e0_s0": {"kg": "25", "reps": "11"}, "estetica_v_d3_e0_s1": {"kg": "25", "reps": "11"}, "estetica_v_d3_e0_s2": {"kg": "25", "reps": "10"}, "estetica_v_d3_e1_s0": {"kg": "20", "reps": "12"}, "estetica_v_d3_e1_s1": {"kg": "20", "reps": "12"}, "estetica_v_d3_e1_s2": {"kg": "20", "reps": "12"}, "estetica_v_d4_e0_s0": {"kg": "70", "reps": "11"}, "estetica_v_d4_e0_s1": {"kg": "70", "reps": "10"}, "estetica_v_d4_e0_s2": {"kg": "70", "reps": "10"}, "estetica_v_d4_e0_s3": {"kg": "65", "reps": "10"}, "estetica_v_d4_e1_s0": {"kg": "120", "reps": "12"}, "estetica_v_d4_e1_s1": {"kg": "120", "reps": "12"}, "estetica_v_d4_e1_s2": {"kg": "120", "reps": "12"}, "estetica_v_d4_e2_s0": {"kg": "45", "reps": "12"}, "estetica_v_d4_e2_s1": {"kg": "50", "reps": "12"}, "estetica_v_d4_e2_s2": {"kg": "50", "reps": "12"}, "estetica_v_d4_e3_s0": {"kg": "75", "reps": "11"}, "estetica_v_d4_e3_s1": {"kg": "75", "reps": "10"}, "estetica_v_d4_e3_s2": {"kg": "75", "reps": "9"}, "estetica_v_d4_e4_s0": {"kg": "55", "reps": "12"}, "estetica_v_d4_e4_s1": {"kg": "55", "reps": "12"}, "estetica_v_d4_e4_s2": {"kg": "60", "reps": "10"}, "estetica_v_d4_e5_s0": {"kg": "15", "reps": "12", "kg2": "", "reps2": "12"}, "estetica_v_d4_e5_s1": {"kg": "15", "reps": "11", "kg2": "", "reps2": "12"}, "estetica_v_d4_e5_s2": {"kg": "15", "reps": "10", "kg2": "", "reps2": "12"}}, "tempMoves": [], "tempExtras": [], "tempEdits": {}, "extraActivity": [], "records": [{"id": 1796485825113, "date": "5/12", "exId": "gemelos_biceps_ss", "exName": "Superserie: Gemelos + Bíceps Barra W", "kg": 15, "reps": 12}, {"id": 1796485137006, "date": "5/12", "exId": "remo_polea_baja", "exName": "Remo en Polea Baja", "kg": 60, "reps": 10}, {"id": 1796484408008, "date": "5/12", "exId": "sillon_cuadriceps", "exName": "Sillón de Cuádriceps", "kg": 75, "reps": 11}, {"id": 1796483955500, "date": "5/12", "exId": "camilla_isquios", "exName": "Camilla de Isquios (Leg Curl)", "kg": 50, "reps": 12}, {"id": 1796483400534, "date": "5/12", "exId": "prensa_45", "exName": "Prensa 45° o Sentadilla Búlgara", "kg": 120, "reps": 12}, {"id": 1796482995205, "date": "5/12", "exId": "jalon_neutro", "exName": "Jalón al Pecho Agarre Neutro", "kg": 70, "reps": 11}, {"id": 1796257165980, "date": "2/12", "exId": "face_pulls", "exName": "Face Pulls o Pájaros (Posterior)", "kg": 45, "reps": 15}, {"id": 1796257147566, "date": "2/12", "exId": "vuelos_polea", "exName": "Vuelos Laterales en Polea Baja", "kg": 12, "reps": 14}, {"id": 1796257116640, "date": "2/12", "exId": "aperturas_polea", "exName": "Aperturas en Polea / Contractora", "kg": 20, "reps": 12}, {"id": 1796257053705, "date": "2/12", "exId": "press_inclinado_maq", "exName": "Press Inclinado (Máquina/Multipower)", "kg": 25, "reps": 11}, {"id": 1, "date": "Inicio", "exId": "press_banca", "exName": "Press de Banca Plano (Barra)", "kg": 80, "reps": 5}, {"id": 2, "date": "Inicio", "exId": "press_militar", "exName": "Press Militar (Barra/Mancuernas)", "kg": 50, "reps": 8}, {"id": 3, "date": "Inicio", "exId": "sentadillas", "exName": "Sentadillas con Barra", "kg": 80, "reps": 10}], "weights": [{"date": "4/12", "val": 82.2}, {"date": "Inicio", "val": 82.0}], "fontScale": 0};
     const FONT_SIZES = ['18px', '20px', '22px'];
     const FONT_LABELS = ['A (18)', 'A+ (20)', 'A++ (22)'];
     const DAY_SHORT = { d1: 'Día 1', d2: 'Día 2', d3: 'Día 3', d4: 'Día 4' };
@@ -878,12 +909,12 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
-        if (!parsed.version || parsed.version < 6) {
+        if (!parsed.version || parsed.version < 7) {
           // Preserve user routines if already on v5, otherwise upgrade routines cleanly
           if (!parsed.version || parsed.version < 5) {
             parsed.routines = DEFAULT_STATE.routines;
           }
-          parsed.version = 6;
+          parsed.version = 7;
           if (!parsed.extraActivity) parsed.extraActivity = [];
           if (!parsed.tempMoves) parsed.tempMoves = [];
           if (!parsed.tempExtras) parsed.tempExtras = [];
@@ -1190,6 +1221,83 @@
       }
     }
 
+    // Reorder exercises within a day (preserving all inputs, checks, tempEdits, and tempMoves)
+    function swapPrefixedKeys(obj, prefixA, prefixB) {
+      if (!obj) return;
+      const keysA = Object.keys(obj).filter(k => k.startsWith(prefixA));
+      const keysB = Object.keys(obj).filter(k => k.startsWith(prefixB));
+      const tempA = {};
+      const tempB = {};
+      keysA.forEach(k => { tempA[k.slice(prefixA.length)] = obj[k]; delete obj[k]; });
+      keysB.forEach(k => { tempB[k.slice(prefixB.length)] = obj[k]; delete obj[k]; });
+      Object.keys(tempA).forEach(suffix => { obj[prefixB + suffix] = tempA[suffix]; });
+      Object.keys(tempB).forEach(suffix => { obj[prefixA + suffix] = tempB[suffix]; });
+    }
+
+    function renumberDayExercises(day) {
+      day.exercises.forEach((ex, idx) => {
+        if (/^\d+\.\s*/.test(ex.name)) {
+          ex.name = ex.name.replace(/^\d+\.\s*/, `${idx + 1}. `);
+        }
+      });
+    }
+
+    function moveExerciseOrder(rId, dId, eIdx, dir) {
+      const r = state.routines.find(x => x.id === rId);
+      if (!r) return;
+      const day = r.days.find(d => d.id === dId);
+      if (!day) return;
+      const tIdx = eIdx + dir;
+      if (tIdx < 0 || tIdx >= day.exercises.length) return;
+
+      // Swap exercises in array
+      const tmp = day.exercises[eIdx];
+      day.exercises[eIdx] = day.exercises[tIdx];
+      day.exercises[tIdx] = tmp;
+
+      // Renumber "1. ", "2. ", etc.
+      renumberDayExercises(day);
+
+      // Swap inputs & checks so weights/reps/checks follow each exercise
+      const pA = `${rId}_${dId}_e${eIdx}_s`;
+      const pB = `${rId}_${dId}_e${tIdx}_s`;
+      swapPrefixedKeys(state.inputs, pA, pB);
+      swapPrefixedKeys(state.checks, pA, pB);
+
+      // Swap tempEdits if any
+      if (state.tempEdits) {
+        const ekA = editKey(rId, dId, eIdx);
+        const ekB = editKey(rId, dId, tIdx);
+        const ovA = state.tempEdits[ekA];
+        const ovB = state.tempEdits[ekB];
+        if (ovA !== undefined) state.tempEdits[ekB] = ovA; else delete state.tempEdits[ekB];
+        if (ovB !== undefined) state.tempEdits[ekA] = ovB; else delete state.tempEdits[ekA];
+        // Keep leading number updated in tempEdits too
+        [eIdx, tIdx].forEach(i => {
+          const ek = editKey(rId, dId, i);
+          if (state.tempEdits[ek] && state.tempEdits[ek].name && /^\d+\.\s*/.test(state.tempEdits[ek].name)) {
+            state.tempEdits[ek].name = state.tempEdits[ek].name.replace(/^\d+\.\s*/, `${i + 1}. `);
+          }
+        });
+      }
+
+      // Update any tempMoves originating from this day
+      if (state.tempMoves) {
+        state.tempMoves.forEach(m => {
+          if (m.routineId === rId && m.fromDayId === dId) {
+            if (m.origExIdx === eIdx) m.origExIdx = tIdx;
+            else if (m.origExIdx === tIdx) m.origExIdx = eIdx;
+          }
+        });
+      }
+
+      openEditKey = null;
+      openMovePickerKey = null;
+      saveState();
+      render();
+      showToast(`Orden actualizado (#${tIdx + 1})`);
+    }
+
     // One-time exercise move functions
     function toggleMovePicker(key) {
       openEditKey = null;
@@ -1320,6 +1428,7 @@
       const exName = day.exercises[eIdx].name;
       if (!confirm(`¿Quitar "${exName}" de ${DAY_SHORT[dId] || dId}?`)) return;
       day.exercises.splice(eIdx, 1);
+      renumberDayExercises(day);
       state.tempMoves = state.tempMoves.filter(m => !(m.routineId === rId && m.fromDayId === dId));
       // Clear tempEdits for this day to avoid index mismatch
       Object.keys(state.tempEdits || {}).forEach(k => {
@@ -1597,7 +1706,15 @@
           ${tempBannerHtml}
           <div class="ex-head">
             <h3 class="ex-name">${cleanTitle}</h3>
-            ${bestPr ? `<span class="pr-badge">🏆 PR: ${formatRecordLabel(bestPr)}</span>` : ''}
+            <div class="ex-head-right">
+              ${bestPr ? `<span class="pr-badge">🏆 ${formatRecordLabel(bestPr)}</span>` : ''}
+              ${!isTemp ? `
+                <div class="ord-btns">
+                  <button class="ord-btn" title="Subir ejercicio" ${origExIdx === 0 ? 'disabled' : ''} onclick="moveExerciseOrder('${routine.id}','${origDayId}',${origExIdx},-1)">▲</button>
+                  <button class="ord-btn" title="Bajar ejercicio" ${origExIdx === (routine.days.find(d=>d.id===origDayId).exercises.length - 1) ? 'disabled' : ''} onclick="moveExerciseOrder('${routine.id}','${origDayId}',${origExIdx},1)">▼</button>
+                </div>
+              ` : ''}
+            </div>
           </div>
           <div class="ex-meta">
             <span class="pill">${ex.sets} × ${ex.reps}</span>
@@ -1772,7 +1889,7 @@
       const extra = getTodayExtra(day.id);
 
       return `
-        <div class="rule-banner">1° KG (opcional en peso corporal) × 2° REPS · Zoom libre 2 dedos · Podés ✏️ Editar o ↪ Mover 1x</div>
+        <div class="rule-banner">1° KG (opc.) × 2° REPS · Zoom 2 dedos · ▲▼ Reordená ejercicios · ✏️ Editar · ↪ Mover 1x</div>
         <div class="day-banner">
           <div class="day-banner-top">
             <div>
@@ -2120,8 +2237,8 @@
       reader.readAsText(file);
     }
 
-    function resetToV6() {
-      if (!confirm('¿Actualizar a la rutina base v6 (4/5/5/6 ejercicios) conservando tus récords, peso y actividad extra?')) return;
+    function resetToV7() {
+      if (!confirm('¿Actualizar a la rutina base v7 (4/5/5/6 ejercicios) conservando tus récords, peso y actividad extra?')) return;
       const keptRecords = state.records || [];
       const keptWeights = state.weights || [];
       const keptExtra = state.extraActivity || [];
@@ -2135,15 +2252,15 @@
       applyFontScale();
       renderRoutineSelect();
       render();
-      showToast('Rutina v6 actualizada');
+      showToast('Rutina v7 actualizada');
     }
 
     function renderConfig() {
       return `
         <div class="stat-box">
-          <h3>💾 Backup y Sincronización (v6)</h3>
+          <h3>💾 Backup y Sincronización (v7)</h3>
           <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
-            Exportá tus datos en JSON o importá tu respaldo <code>fit51_backup_v6.json</code>.
+            Exportá tus datos en JSON o importá tu respaldo <code>fit51_backup_v7.json</code>.
           </p>
           <div style="display:flex; flex-direction:column; gap:10px;">
             <button class="btn-primary" onclick="exportBackup()">⬇️ Descargar Backup JSON</button>
@@ -2151,7 +2268,7 @@
               ⬆️ Importar Backup JSON
               <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
             </label>
-            <button class="btn-danger" onclick="resetToV6()">🔄 Aplicar Rutina v6 (conserva récords y peso)</button>
+            <button class="btn-danger" onclick="resetToV7()">🔄 Aplicar Rutina v7 (conserva récords y peso)</button>
           </div>
         </div>
       `;
